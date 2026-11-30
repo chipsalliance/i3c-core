@@ -66,7 +66,7 @@ async def test_setup(dut, fclk=333.0, fbus=12.5,
     return i3c_controller, i3c_target, tb
 
 
-async def init_ibi(i3c_controller, tb, addr=TARGET_ADDRESS, retry_num=7):
+async def init_ibi(i3c_controller, tb, addr=TARGET_ADDRESS, retry_num=7, skip_daa=False):
     """Common IBI initialization: add target to controller, set retry, init timers."""
     target = i3c_controller.add_target(addr)
     target.set_bcr_fields(ibi_req_capable=True, ibi_payload=True)
@@ -78,6 +78,13 @@ async def init_ibi(i3c_controller, tb, addr=TARGET_ADDRESS, retry_num=7):
 
     # Broadcast CCC to initialize bus timers (STOP starts bus-available counting)
     await i3c_controller.i3c_ccc_write(ccc=CCC.BCAST.RSTDAA)
+
+    if not skip_daa:
+        # Assign dynamic address from static address to target for CCCs
+        ack = await i3c_controller.i3c_ccc_write(
+            ccc=CCC.DIRECT.SETDASA, directed_data=[(addr, [addr << 1])]
+        )
+        assert ack[0] == True, f"SETDASA NACK for addr=0x{addr:02X}"
 
     return target
 
@@ -2125,7 +2132,7 @@ async def test_ibi_not_attempted_without_addr(dut):
     """
 
     i3c_controller, _, tb = await test_setup(dut, static_addr=None)
-    await init_ibi(i3c_controller, tb, retry_num=0)
+    await init_ibi(i3c_controller, tb, retry_num=0, skip_daa=True)
     i3c_controller.enable_ibi(True)
 
     mdb = 0xDD
