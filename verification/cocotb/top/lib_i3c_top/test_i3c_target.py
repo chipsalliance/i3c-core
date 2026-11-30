@@ -21,7 +21,7 @@ TARGET_ADDRESS = 0x5A
 
 async def test_setup(dut, fclk=333.0, fbus=12.5,
                      static_addr=TARGET_ADDRESS, virtual_static_addr=0x5B,
-                     dynamic_addr=None, virtual_dynamic_addr=None, verify_boot=True):
+                     dynamic_addr=TARGET_ADDRESS, virtual_dynamic_addr=None, verify_boot=True):
     """
     Sets up controller, target models and top-level core interface
     """
