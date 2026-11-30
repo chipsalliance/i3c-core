@@ -4609,3 +4609,56 @@ async def test_ccc_csr_concurrent_stress(dut):
     await do_enec_direct(i3c_controller, DYNAMIC_ADDR, pattern=0x0B)
 
     await tb.teardown()
+
+
+@cocotb.test()
+async def test_ccc_nack_direct_static_addr(dut):
+    (STATIC_ADDR, VIRT_STATIC_ADDR, DYNAMIC_ADDR, VIRT_DYNAMIC_ADDR) = random.sample(VALID_I3C_ADDRESSES, 4)
+
+    i3c_controller, _, tb = await test_setup(dut, STATIC_ADDR, VIRT_STATIC_ADDR)
+
+    # Main target should NACK direct CCC on static address
+    resp = await i3c_controller.i3c_ccc_read(ccc=CCC.DIRECT.GETBCR, addr=STATIC_ADDR, count=1)
+    assert resp[0][0] is False, "Main target did not NACK direct GETBCR on static addr"
+
+    # Virtual target should NACK direct CCC on static address
+    resp = await i3c_controller.i3c_ccc_read(ccc=CCC.DIRECT.GETBCR, addr=VIRT_STATIC_ADDR, count=1)
+    assert resp[0][0] is False, "Virtual target did not NACK direct GETBCR on static addr"
+
+    # Assign dynamic addresses to both targets
+    ack = await i3c_controller.i3c_ccc_write(
+        ccc=CCC.DIRECT.SETDASA, directed_data=[
+            (STATIC_ADDR, [DYNAMIC_ADDR << 1]),
+            (VIRT_STATIC_ADDR, [VIRT_DYNAMIC_ADDR << 1]),
+        ]
+    )
+    assert ack[0] is True, f"SETDASA NACKed for main target"
+    assert ack[1] is True, f"SETDASA NACKed for virtual target"
+
+    # SETDASA on static addr should be NACKed after dynamic address assignment
+    ack = await i3c_controller.i3c_ccc_write(
+        ccc=CCC.DIRECT.SETDASA, directed_data=[
+            (STATIC_ADDR, [DYNAMIC_ADDR << 1]),
+            (VIRT_STATIC_ADDR, [VIRT_DYNAMIC_ADDR << 1]),
+        ]
+    )
+    assert ack[0] is False, f"SETDASA not NACKed for main target"
+    assert ack[1] is False, f"SETDASA not NACKed for virtual target"
+
+    # Main target should still NACK direct CCC on static address
+    resp = await i3c_controller.i3c_ccc_read(ccc=CCC.DIRECT.GETBCR, addr=STATIC_ADDR, count=1)
+    assert resp[0][0] is False, "Main target did not NACK direct GETBCR on static addr"
+
+    # Virtual target should still NACK direct CCC on static address
+    resp = await i3c_controller.i3c_ccc_read(ccc=CCC.DIRECT.GETBCR, addr=VIRT_STATIC_ADDR, count=1)
+    assert resp[0][0] is False, "Virtual target did not NACK direct GETBCR on static addr"
+
+    # Main target should ACK direct CCC on dynamic address
+    resp = await i3c_controller.i3c_ccc_read(ccc=CCC.DIRECT.GETBCR, addr=DYNAMIC_ADDR, count=1)
+    assert resp[0][0] is True, "Main target did not ACK direct GETBCR on dynamic addr"
+
+    # Virtual target should ACK direct CCC on dynamic address
+    resp = await i3c_controller.i3c_ccc_read(ccc=CCC.DIRECT.GETBCR, addr=VIRT_DYNAMIC_ADDR, count=1)
+    assert resp[0][0] is True, "Virtual target did not NACK direct GETBCR on dynamic addr"
+
+    await tb.teardown()

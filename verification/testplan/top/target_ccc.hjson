@@ -797,5 +797,23 @@
       tests: [""]
       tags: ["top"]
     }
+    {
+      name: ccc_nack_direct_static_addr
+      desc:
+        '''
+        Perform direct GETBCR CCCs to the static addresses of the main and virtual target,
+        ensure that these CCCs are NACKed.
+        Perform SETDASA to assign dynamic addresses to both targets, ensure that address
+        assignment was ACKed.
+        Perform SETDASA again with the same addresses, ensure that the second SETDASA CCC
+        was NACKed by both targets.
+        Perform direct GETBCR CCCs to the static addresses of the main and virtual target,
+        ensure that these CCCs are NACKed.
+        Perform direct GETBCR CCCs to the dynamic addresses of the main and virtual target,
+        ensure that these CCCs are ACKed.
+        '''
+      tests: ["ccc_nack_direct_static_addr"]
+      tags: ["top"]
+    }
   ]
 }
