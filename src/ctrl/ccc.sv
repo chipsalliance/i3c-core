@@ -397,11 +397,9 @@ module ccc
   logic target_addr_matches_rsvd;      // Address is reserved (7'h7E)
   logic target_addr_matches_main_dyn;  // Address matches main target dynamic address
   logic target_addr_matches_main_sta;  // Address matches main target static address
-  logic target_addr_matches_main;      // Address matches main target (dyn or sta)
   logic target_addr_matches_virt_dyn;  // Address matches virtual target dynamic address
   logic target_addr_matches_virt_sta;  // Address matches virtual target static address
-  logic target_addr_matches_virt;      // Address matches virtual target (dyn or sta)
-  logic target_addr_matches_any;       // Address matches main OR virtual target
+  logic target_addr_matches_any_dyn;   // Address matches main OR virtual target dynamic address
 
   // ---------------------------------------------------------------------------
   // FSM Next-State Helper Signals (pre-computed for cleaner FSM logic)
@@ -686,16 +684,14 @@ module ccc
   // Per I3C spec: Once a target has a dynamic address, it stops responding to its static address
   assign target_addr_matches_main_dyn = ((target_addr == target_dyn_address_i) && target_dyn_address_valid_i);
   assign target_addr_matches_main_sta = ((target_addr == target_sta_address_i) && target_sta_address_valid_i && ~target_dyn_address_valid_i);
-  assign target_addr_matches_main = target_addr_matches_main_dyn | target_addr_matches_main_sta;
 
   // Virtual target address matching
   // Per I3C spec: Once a target has a dynamic address, it stops responding to its static address
   assign target_addr_matches_virt_dyn = ((target_addr == virtual_target_dyn_address_i) && virtual_target_dyn_address_valid_i);
   assign target_addr_matches_virt_sta = ((target_addr == virtual_target_sta_address_i) && virtual_target_sta_address_valid_i && ~virtual_target_dyn_address_valid_i);
-  assign target_addr_matches_virt = target_addr_matches_virt_dyn | target_addr_matches_virt_sta;
 
   // Combined: Address matches either main target or virtual target
-  assign target_addr_matches_any = target_addr_matches_main | target_addr_matches_virt;
+  assign target_addr_matches_any_dyn = target_addr_matches_main_dyn | target_addr_matches_virt_dyn;
 
   // ===========================================================================
   // FSM NEXT-STATE HELPER SIGNALS
@@ -708,7 +704,7 @@ module ccc
   // - GET commands (ccc_requires_read): Target transmits data
   // - RSTACT with R/W=1: Target transmits timing data
   // All other ACKed commands (SET, SETDASA, RSTACT with R/W=0) go to RxData.
-  assign target_addr_matches_any_get_cmd = target_addr_matches_any && 
+  assign target_addr_matches_any_get_cmd = target_addr_matches_any_dyn &&
                                            (ccc_requires_read || (is_rstact && target_rnw));
 
   // ===========================================================================
@@ -771,7 +767,7 @@ module ccc
 
   // TE5 helper: Check if direction is wrong for this command
   // - Gated with te5_err_det_en_i
-  assign is_te5_err_condition = te5_err_det_en_i && target_addr_matches_any && supported_direct_command;
+  assign is_te5_err_condition = te5_err_det_en_i && target_addr_matches_any_dyn && supported_direct_command;
 
   // Combined TE0 error (CCC module + target FSM)
   // te0_err_i from target FSM is already gated with te0_enable_o (which includes detection enable)
@@ -813,7 +809,7 @@ module ccc
   assign addr_ack_setdasa = (command_code == CCC_DIRECT_SETDASA) &
                             (target_addr_matches_main_sta | target_addr_matches_virt_sta);
   assign addr_ack_target  = (command_code != CCC_DIRECT_SETDASA) &
-                            target_addr_matches_any & supported_direct_command & ccc_direction_valid;
+                            target_addr_matches_any_dyn & supported_direct_command & ccc_direction_valid;
   assign addr_ack_rsvd    = target_addr_matches_rsvd & ~target_rnw;  // Only ACK 7E/W
 
   assign addr_ack = addr_ack_setdasa | addr_ack_target | addr_ack_rsvd;
@@ -1300,12 +1296,12 @@ module ccc
       // ---------------------------------------------------------------------
       CCC_DIRECT_GETBCR: begin
         tx_byte_total = 3'd1;
-        tx_data = target_addr_matches_virt ? virtual_get_bcr_i : get_bcr_i;
+        tx_data = target_addr_matches_virt_dyn ? virtual_get_bcr_i : get_bcr_i;
       end
       
       CCC_DIRECT_GETDCR: begin
         tx_byte_total = 3'd1;
-        tx_data = target_addr_matches_virt ? virtual_get_dcr_i : get_dcr_i;
+        tx_data = target_addr_matches_virt_dyn ? virtual_get_dcr_i : get_dcr_i;
       end
       
       CCC_DIRECT_RSTACT: begin
@@ -1335,7 +1331,7 @@ module ccc
           3'd0:    tx_data = get_status_fmt1_i[15:8];
           // Virtual target: Activity Mode=3, pass through Protocol Error, no pending interrupts
           // (virtual target cannot send IBIs, so PENDING_INTERRUPT is always 0)
-          3'd1:    tx_data = target_addr_matches_virt ? 
+          3'd1:    tx_data = target_addr_matches_virt_dyn ?
                              {2'b11, get_status_fmt1_i[5], 5'b0} : get_status_fmt1_i[7:0];
         endcase
       end
@@ -1357,7 +1353,7 @@ module ccc
           3'd0:    tx_data = get_mrl_i[15:8];
           3'd1:    tx_data = get_mrl_i[7:0];
           // Virtual target cannot send IBIs, so IBI payload length is 0
-          3'd2:    tx_data = target_addr_matches_virt ? 8'h00 : get_ibil_i;
+          3'd2:    tx_data = target_addr_matches_virt_dyn ? 8'h00 : get_ibil_i;
         endcase
       end
       
@@ -1367,12 +1363,12 @@ module ccc
       CCC_DIRECT_GETPID: begin
         tx_byte_total = 3'd6;
         case (tx_byte_num)
-          3'd0:    tx_data = target_addr_matches_virt ? virtual_get_pid_i[47:40] : get_pid_i[47:40];
-          3'd1:    tx_data = target_addr_matches_virt ? virtual_get_pid_i[39:32] : get_pid_i[39:32];
-          3'd2:    tx_data = target_addr_matches_virt ? virtual_get_pid_i[31:24] : get_pid_i[31:24];
-          3'd3:    tx_data = target_addr_matches_virt ? virtual_get_pid_i[23:16] : get_pid_i[23:16];
-          3'd4:    tx_data = target_addr_matches_virt ? virtual_get_pid_i[15:8]  : get_pid_i[15:8];
-          3'd5:    tx_data = target_addr_matches_virt ? virtual_get_pid_i[7:0]   : get_pid_i[7:0];
+          3'd0:    tx_data = target_addr_matches_virt_dyn ? virtual_get_pid_i[47:40] : get_pid_i[47:40];
+          3'd1:    tx_data = target_addr_matches_virt_dyn ? virtual_get_pid_i[39:32] : get_pid_i[39:32];
+          3'd2:    tx_data = target_addr_matches_virt_dyn ? virtual_get_pid_i[31:24] : get_pid_i[31:24];
+          3'd3:    tx_data = target_addr_matches_virt_dyn ? virtual_get_pid_i[23:16] : get_pid_i[23:16];
+          3'd4:    tx_data = target_addr_matches_virt_dyn ? virtual_get_pid_i[15:8]  : get_pid_i[15:8];
+          3'd5:    tx_data = target_addr_matches_virt_dyn ? virtual_get_pid_i[7:0]   : get_pid_i[7:0];
         endcase
       end
 
@@ -1388,7 +1384,7 @@ module ccc
             3'd1:    tx_data = 8'h01;  // I3C Basic v1.1.1
             // CRCAP1: 0x48 = IBI MDB (bit 6) + IBI Payload (bit 3) + GETCAPS defining bytes
             // Virtual target cannot send IBIs, so clear IBI-related bits (0x48 -> 0x00)
-            3'd2:    tx_data = target_addr_matches_virt ? 8'h00 : 8'h48;
+            3'd2:    tx_data = target_addr_matches_virt_dyn ? 8'h00 : 8'h48;
           endcase
         end else if (defining_byte_valid && defining_byte == 8'h93) begin
           // GETCAPS 0x93: TESTCAP byte - device test capabilities
@@ -1433,7 +1429,7 @@ module ccc
   // ===========================================================================
   assign set_dasa_o = set_dasa_addr;
   assign set_dasa_valid_o = set_dasa_valid;
-  assign set_dasa_virtual_device_o = target_addr_matches_virt ? set_dasa_valid : 1'b0;
+  assign set_dasa_virtual_device_o = target_addr_matches_virt_sta ? set_dasa_valid : 1'b0;
   assign set_aasa_o = set_aasa_valid;
   assign set_aasa_virt_o = set_aasa_virt_valid;
 
@@ -1745,7 +1741,7 @@ module ccc
     // FAQ: "This state is cleared if the Target sees either any RSTACT CCC, or a
     //       GETSTATUS CCC addressed to it."
     if ((command_code_valid && (command_code == CCC_BCAST_RSTACT)) ||
-        (target_addr_ack_done && target_addr_matches_any &&
+        (target_addr_ack_done && target_addr_matches_any_dyn &&
             ((command_code == CCC_DIRECT_RSTACT) || 
              (command_code == CCC_DIRECT_GETSTATUS)))) begin 
       escalate_rst_arm_d = 1'b0;
@@ -1983,7 +1979,7 @@ module ccc
     @(posedge clk_i)
     (
       command_code_valid && (command_code == CCC_DIRECT_SETDASA) &&
-      ($rose(target_addr_matches_main) || $rose(target_addr_matches_virt))
+      ($rose(target_addr_matches_main_sta) || $rose(target_addr_matches_virt_sta))
     );
   endproperty : cover_recv_setdasa
   covprop_recv_setdasa: cover property (cover_recv_setdasa);
