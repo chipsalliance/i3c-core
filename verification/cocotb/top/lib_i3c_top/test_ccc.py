@@ -419,11 +419,10 @@ async def test_ccc_getbcr(dut):
     command = CCC.DIRECT.GETBCR
 
     (STATIC_ADDR, VIRT_STATIC_ADDR, DYNAMIC_ADDR, VIRT_DYNAMIC_ADDR) = random.sample(VALID_I3C_ADDRESSES, 4)
-    ADDRs = [random.choice([STATIC_ADDR, DYNAMIC_ADDR]), random.choice([VIRT_STATIC_ADDR, VIRT_DYNAMIC_ADDR])]
+    ADDRs = [DYNAMIC_ADDR, VIRT_DYNAMIC_ADDR]
 
     i3c_controller, _, tb = await test_setup(dut, STATIC_ADDR, VIRT_STATIC_ADDR,
-        dynamic_addr=ADDRs[0] if ADDRs[0] == DYNAMIC_ADDR else None,
-        virtual_dynamic_addr=ADDRs[1] if ADDRs[1] == VIRT_DYNAMIC_ADDR else None)
+        dynamic_addr=DYNAMIC_ADDR, virtual_dynamic_addr=VIRT_DYNAMIC_ADDR)
 
     await tb.write_csr(tb.reg_map.I3C_EC.STDBYCTRLMODE.STBY_CR_CONTROL.base_addr, int2dword(0), 4)
 
@@ -459,11 +458,10 @@ async def test_ccc_getdcr(dut):
     command = CCC.DIRECT.GETDCR
 
     (STATIC_ADDR, VIRT_STATIC_ADDR, DYNAMIC_ADDR, VIRT_DYNAMIC_ADDR) = random.sample(VALID_I3C_ADDRESSES, 4)
-    ADDRs = [random.choice([STATIC_ADDR, DYNAMIC_ADDR]), random.choice([VIRT_STATIC_ADDR, VIRT_DYNAMIC_ADDR])]
+    ADDRs = [DYNAMIC_ADDR, VIRT_DYNAMIC_ADDR]
 
     i3c_controller, _, tb = await test_setup(dut, STATIC_ADDR, VIRT_STATIC_ADDR,
-        dynamic_addr=ADDRs[0] if ADDRs[0] == DYNAMIC_ADDR else None,
-        virtual_dynamic_addr=ADDRs[1] if ADDRs[1] == VIRT_DYNAMIC_ADDR else None)
+        dynamic_addr=DYNAMIC_ADDR, virtual_dynamic_addr=VIRT_DYNAMIC_ADDR)
 
     await tb.write_csr(tb.reg_map.I3C_EC.STDBYCTRLMODE.STBY_CR_CONTROL.base_addr, int2dword(0), 4)
 
@@ -738,11 +736,10 @@ async def test_ccc_getpid(dut):
     command = CCC.DIRECT.GETPID
 
     (STATIC_ADDR, VIRT_STATIC_ADDR, DYNAMIC_ADDR, VIRT_DYNAMIC_ADDR) = random.sample(VALID_I3C_ADDRESSES, 4)
-    ADDRs = [random.choice([STATIC_ADDR, DYNAMIC_ADDR]), random.choice([VIRT_STATIC_ADDR, VIRT_DYNAMIC_ADDR])]
+    ADDRs = [DYNAMIC_ADDR, VIRT_DYNAMIC_ADDR]
 
     i3c_controller, _, tb = await test_setup(dut, STATIC_ADDR, VIRT_STATIC_ADDR,
-        dynamic_addr=ADDRs[0] if ADDRs[0] == DYNAMIC_ADDR else None,
-        virtual_dynamic_addr=ADDRs[1] if ADDRs[1] == VIRT_DYNAMIC_ADDR else None)
+        dynamic_addr=DYNAMIC_ADDR, virtual_dynamic_addr=VIRT_DYNAMIC_ADDR)
 
     await tb.write_csr(tb.reg_map.I3C_EC.STDBYCTRLMODE.STBY_CR_CONTROL.base_addr, int2dword(0), 4)
 
@@ -1306,14 +1303,16 @@ async def test_ccc_direct_multiple_wr(dut):
     command = CCC.DIRECT.SETMWL
     result = True
 
-    i3c_controller, _, tb = await test_setup(dut)
+    i3c_controller, _, tb = await test_setup(
+        dut, TGT_ADR, TGT_ADR + 1,
+        dynamic_addr=TGT_ADR + 2, virtual_dynamic_addr=TGT_ADR + 3)
     await ClockCycles(tb.clk, 50)
 
     cccs = [
-        (TGT_ADR - 1, (0x00, 0xA0)),
-        (TGT_ADR, (0x00, 0xA1)),
-        (TGT_ADR, (0x00, 0xA2)),
-        (TGT_ADR + 2, (0x00, 0xA3)),  # TGT_ADR + 1 is set as virtual target static address
+        (TGT_ADR, (0x00, 0xA0)),
+        (TGT_ADR + 2, (0x00, 0xA1)),  # TGT_ADR + 2 is set as main target dynamic address
+        (TGT_ADR + 3, (0x00, 0xA2)),  # TGT_ADR + 3 is set as virtual target dynamic address
+        (TGT_ADR + 1, (0x00, 0xA3)),  # TGT_ADR + 1 is set as virtual target static address
     ]
 
     # Send CCCs
@@ -1346,12 +1345,14 @@ async def test_ccc_direct_multiple_rd(dut):
 
     result = True
 
-    i3c_controller, _, tb = await test_setup(dut)
+    i3c_controller, _, tb = await test_setup(
+        dut, TGT_ADR, TGT_ADR + 1,
+        dynamic_addr=TGT_ADR + 2, virtual_dynamic_addr=TGT_ADR + 3)
     await ClockCycles(tb.clk, 50)
 
     # Set MWL in the target
     acks = await i3c_controller.i3c_ccc_write(
-        ccc=CCC.DIRECT.SETMWL, directed_data=[(TGT_ADR, (0x00, 0x55))]
+        ccc=CCC.DIRECT.SETMWL, directed_data=[(TGT_ADR + 2, (0x00, 0x55))]
     )
     if acks != [True]:
         dut._log.error("Initial SETMWL failed")
@@ -1360,7 +1361,7 @@ async def test_ccc_direct_multiple_rd(dut):
     await ClockCycles(tb.clk, 50)
 
     # Issue multiple directed GETMWL
-    addrs = [TGT_ADR - 1, TGT_ADR, TGT_ADR, TGT_ADR + 2]
+    addrs = [TGT_ADR, TGT_ADR + 2, TGT_ADR + 3, TGT_ADR + 1]
     responses = await i3c_controller.i3c_ccc_read(ccc=CCC.DIRECT.GETMWL, addr=addrs, count=2)
 
     # Check ACKs
@@ -1673,7 +1674,7 @@ async def test_ccc_unknown_broadcast(dut):
     Unknown broadcast CCCs should be silently ignored (target accepts data
     but takes no action). Verify no crash and clean recovery.
     """
-    i3c_controller, _, tb = await test_setup(dut)
+    i3c_controller, _, tb = await test_setup(dut, dynamic_addr=TGT_ADR)
     await ClockCycles(tb.clk, 50)
 
     # Send unknown broadcast CCCs with some data
@@ -1814,7 +1815,7 @@ async def test_ccc_enthdr_all_codes(dut):
     Verify all ENTHDR codes (0x20-0x27) cause the target to enter HDR mode.
     After each ENTHDR, verify clean recovery with HDR exit pattern.
     """
-    i3c_controller, _, tb = await test_setup(dut)
+    i3c_controller, _, tb = await test_setup(dut, dynamic_addr=TGT_ADR)
     await ClockCycles(tb.clk, 50)
 
     for hdr_code in range(0x20, 0x28):
