@@ -933,7 +933,7 @@ data (IBI or TX) until the bus is enabled and the Target has been addressed by t
 Controller.</p>
 </div>
 <hr class="docutils" />
-<h2 id="piocontrol-registers-do-not-access">PIOControl Registers – Do Not Access<a class="headerlink" href="#piocontrol-registers-do-not-access" title="Link to this heading">¶</a></h2>
+<h2 id="piocontrol-registers-do-not-access"><span id="piocontrol-registers----do-not-access"></span>PIOControl Registers – Do Not Access<a class="headerlink" href="#piocontrol-registers-do-not-access" title="Link to this heading">¶</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>The PIOControl register block is unverified and
@@ -1039,12 +1039,12 @@ Both the main and virtual target addresses are checked in parallel for every
 incoming transaction; when the virtual target address matches, the <code class="docutils literal notranslate"><span class="pre">virtual_device_sel</span></code>
 signal is asserted, routing the transaction to the recovery handler data path.</p>
 <hr class="docutils" />
-<h2 id="reset-control-register-limitations">RESET_CONTROL Register Limitations<a class="headerlink" href="#reset-control-register-limitations" title="Link to this heading">¶</a></h2>
-<h3 id="tx-data-rst">TX_DATA_RST<a class="headerlink" href="#tx-data-rst" title="Link to this heading">¶</a></h3>
+<h2 id="reset-control-register-limitations"><span id="reset_control-register-limitations"></span>RESET_CONTROL Register Limitations<a class="headerlink" href="#reset-control-register-limitations" title="Link to this heading">¶</a></h2>
+<h3 id="tx-data-rst"><span id="tx_data_rst"></span>TX_DATA_RST<a class="headerlink" href="#tx-data-rst" title="Link to this heading">¶</a></h3>
 <p>Writing <code class="docutils literal notranslate"><span class="pre">TX_DATA_RST</span></code> resets both the TTI TX Data Queue and the internal <code class="docutils literal notranslate"><span class="pre">tti_conv_Nto8</span></code>
 width converter. This is necessary because the first DWORD is immediately loaded into the
 converter upon write and cannot be cleared from the queue alone.</p>
-<h3 id="ibi-queue-rst">IBI_QUEUE_RST<a class="headerlink" href="#ibi-queue-rst" title="Link to this heading">¶</a></h3>
+<h3 id="ibi-queue-rst"><span id="ibi_queue_rst"></span>IBI_QUEUE_RST<a class="headerlink" href="#ibi-queue-rst" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">IBI_QUEUE_RST</span></code> empties the IBI FIFO and resets the internal IBI descriptor state machine.
 See <a class="reference internal" href="#ibi-queue-reset">IBI Queue Reset</a> above.</p>
 <h3 id="general-notes">General Notes<a class="headerlink" href="#general-notes" title="Link to this heading">¶</a></h3>
@@ -1052,7 +1052,7 @@ See <a class="reference internal" href="#ibi-queue-reset">IBI Queue Reset</a> ab
 The hardware does not gate resets on transfer state; resetting a queue mid-transfer
 may leave the bus-side FSM in an inconsistent state.</p>
 <hr class="docutils" />
-<h2 id="max-read-write-length-mrl-mwl">Max Read/Write Length (MRL/MWL)<a class="headerlink" href="#max-read-write-length-mrl-mwl" title="Link to this heading">¶</a></h2>
+<h2 id="max-read-write-length-mrl-mwl"><span id="max-readwrite-length-mrlmwl"></span>Max Read/Write Length (MRL/MWL)<a class="headerlink" href="#max-read-write-length-mrl-mwl" title="Link to this heading">¶</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">SETMRL</span></code> and <code class="docutils literal notranslate"><span class="pre">SETMWL</span></code> CCCs (both Broadcast and Direct) update the
 <code class="docutils literal notranslate"><span class="pre">STBY_CR_MRL</span></code> and <code class="docutils literal notranslate"><span class="pre">STBY_CR_MWL</span></code> registers respectively. These register values
 are <strong>not enforced in hardware</strong>. The design does not impose any maximum on the
@@ -1180,7 +1180,7 @@ result in undefined behavior</p></li>
   <small>
     
       Last update:
-      2026-09-03
+      2026-12-08
     
   </small>
 </div>

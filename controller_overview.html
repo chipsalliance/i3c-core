@@ -858,7 +858,7 @@ High-Level Block Diagram</span><a class="headerlink" href="#fig-hc-top" title="P
 <hr class="docutils" />
 <h2 id="microarchitecture">Microarchitecture<a class="headerlink" href="#microarchitecture" title="Link to this heading">¶</a></h2>
 <p>The Host Controller (HC) logic is split into a “decode” stage (Flow Active FSM) and “execute” stage (i3c/i2c controller FSM).</p>
-<h3 id="flow-active-decode-fsm"><code class="docutils literal notranslate"><span class="pre">flow_active</span></code> (Decode FSM)<a class="headerlink" href="#flow-active-decode-fsm" title="Link to this heading">¶</a></h3>
+<h3 id="flow-active-decode-fsm"><span id="flow_active-decode-fsm"></span><code class="docutils literal notranslate"><span class="pre">flow_active</span></code> (Decode FSM)<a class="headerlink" href="#flow-active-decode-fsm" title="Link to this heading">¶</a></h3>
 <p>This module acts as a decoder. It consumes raw data from queues and converts it into control signals (<code class="docutils literal notranslate"><span class="pre">fmt_*</span></code> signals) for the downstream controller FSMs.
 Control and data are handled strictly in 9-bit blocks (1 byte + T-bit/ACK). Once the sending or receiving of a 9-bit block begins, the process cannot be aborted halfway through.</p>
 <h4 id="operating-principle">Operating Principle<a class="headerlink" href="#operating-principle" title="Link to this heading">¶</a></h4>
@@ -1339,9 +1339,9 @@ Flow Active FSM</span><a class="headerlink" href="#fig-flow-active-fsm" title="P
 </tr>
 </tbody>
 </table>
-<h3 id="i3c-controller-fsm-execute-timing-fsm-for-i3c"><code class="docutils literal notranslate"><span class="pre">i3c_controller_fsm</span></code> (Execute / Timing FSM for I3C)<a class="headerlink" href="#i3c-controller-fsm-execute-timing-fsm-for-i3c" title="Link to this heading">¶</a></h3>
+<h3 id="i3c-controller-fsm-execute-timing-fsm-for-i3c"><span id="i3c_controller_fsm-execute--timing-fsm-for-i3c"></span><code class="docutils literal notranslate"><span class="pre">i3c_controller_fsm</span></code> (Execute / Timing FSM for I3C)<a class="headerlink" href="#i3c-controller-fsm-execute-timing-fsm-for-i3c" title="Link to this heading">¶</a></h3>
 <p>This module acts as the main controller of the I3C bus, handling the serialization of data and generation of the Start (S), Stop (P) and repeated Start (Sr) conditions. It also handles switching between Open Drain mode and Push Pull mode, also respecting the different timing requirements (See 6.2 Timing Specification I3C Basic Spec).</p>
-<h4 id="id1">Operating Principle<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
+<h4 id="id1"><span id="operating-principle-1"></span>Operating Principle<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Function:</strong></p>
 <ul>
@@ -1354,7 +1354,7 @@ Flow Active FSM</span><a class="headerlink" href="#fig-flow-active-fsm" title="P
 </ul>
 </li>
 </ul>
-<h4 id="id2">Signal List<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h4>
+<h4 id="id2"><span id="signal-list-1"></span>Signal List<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h4>
 <table class="docutils data align-default" id="i3c-controller-fsm-io" style="width: 100%">
 <caption><span class="caption-number">Table 3 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">i3c_controller_fsm</span></code> IO</span><a class="headerlink" href="#i3c-controller-fsm-io" title="Link to this table">¶</a></caption>
 <colgroup>
@@ -1581,9 +1581,9 @@ Flow Active FSM</span><a class="headerlink" href="#fig-flow-active-fsm" title="P
 </tr>
 </tbody>
 </table>
-<h3 id="i2c-controller-fsm-execute-timing-fsm-for-i2c"><code class="docutils literal notranslate"><span class="pre">i2c_controller_fsm</span></code> (Execute / Timing FSM for I2C)<a class="headerlink" href="#i2c-controller-fsm-execute-timing-fsm-for-i2c" title="Link to this heading">¶</a></h3>
+<h3 id="i2c-controller-fsm-execute-timing-fsm-for-i2c"><span id="i2c_controller_fsm-execute--timing-fsm-for-i2c"></span><code class="docutils literal notranslate"><span class="pre">i2c_controller_fsm</span></code> (Execute / Timing FSM for I2C)<a class="headerlink" href="#i2c-controller-fsm-execute-timing-fsm-for-i2c" title="Link to this heading">¶</a></h3>
 <p>This module acts as the main controller of the I2C bus, handling the serialization of data and generation of the Start (S), Stop (P) and repeated Start (Sr) conditions. It handles the I2C timing requirements (See 6.2 Timing Specification I3C Basic Spec). Note that all transactions in I2C are in Open Drain mode. This module is taken from the <a class="reference external" href="https://opentitan.org/book/hw/ip/i2c/index.html">Open Titan I2C Core</a>.</p>
-<h4 id="id3">Operating Principle<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
+<h4 id="id3"><span id="operating-principle-2"></span>Operating Principle<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>Function:</strong></p>
 <ul>
@@ -1596,7 +1596,7 @@ Flow Active FSM</span><a class="headerlink" href="#fig-flow-active-fsm" title="P
 </ul>
 </li>
 </ul>
-<h4 id="id4">Signal List<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
+<h4 id="id4"><span id="signal-list-2"></span>Signal List<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
 <table class="docutils data align-default" id="i2c-controller-fsm-io" style="width: 100%">
 <caption><span class="caption-number">Table 4 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">i2c_controller_fsm</span></code> IO</span><a class="headerlink" href="#i2c-controller-fsm-io" title="Link to this table">¶</a></caption>
 <colgroup>
@@ -1860,7 +1860,7 @@ Flow Active FSM</span><a class="headerlink" href="#fig-flow-active-fsm" title="P
   <small>
     
       Last update:
-      2026-09-03
+      2026-12-08
     
   </small>
 </div>

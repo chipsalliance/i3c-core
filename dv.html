@@ -2936,6 +2936,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#ccc-nack-direct-static-addr" class="md-nav__link">
+    <span class="md-ellipsis">ccc_<wbr>nack_<wbr>direct_<wbr>static_<wbr>addr</span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3552,6 +3559,13 @@
           <li class="md-nav__item">
   <a href="#interrupt-toggles" class="md-nav__link">
     <span class="md-ellipsis">interrupt_<wbr>toggles</span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tx-desc-stat-virtual-device-masked" class="md-nav__link">
+    <span class="md-ellipsis">tx_<wbr>desc_<wbr>stat_<wbr>virtual_<wbr>device_<wbr>masked</span>
   </a>
   
 </li>
@@ -4510,7 +4524,7 @@ The core is verified with <a class="reference external" href="https://github.com
 </ul>
 <p>Full overview of tests can be found in <a class="external reference" href="./sim-results/index.html">Testplan summary</a>.</p>
 <h2 id="testplans-for-individual-blocks">Testplans for individual blocks<a class="headerlink" href="#testplans-for-individual-blocks" title="Link to this heading">¶</a></h2>
-<h3 id="axi-filtering">axi_filtering<a class="headerlink" href="#axi-filtering" title="Link to this heading">¶</a></h3>
+<h3 id="axi-filtering"><span id="axi_filtering"></span>axi_filtering<a class="headerlink" href="#axi-filtering" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/axi_filtering.html">Test results</a></p>
 <h4 id="testpoints">Testpoints<a class="headerlink" href="#testpoints" title="Link to this heading">¶</a></h4>
 <h5 id="axi-filtering-disabled"><code class="docutils literal notranslate"><span class="pre">axi_filtering_disabled</span></code><a class="headerlink" href="#axi-filtering-disabled" title="Link to this heading">¶</a></h5>
@@ -4555,18 +4569,18 @@ Ensures that access errors are raised only for unprivileged transactions.</p>
 <li><p><a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/axi_adapter_id_filter/test_priv_id_variation.py">priv_id_variation</a>- randomized_id_configuration_swap- swap_priv_ids_mid_read- swap_priv_ids_mid_write- toggle_filtering_mid_read- toggle_filtering_mid_write</p></li>
 </ul>
 <p>TODO: add proper description</p>
-<h3 id="bus-monitor">bus_monitor<a class="headerlink" href="#bus-monitor" title="Link to this heading">¶</a></h3>
+<h3 id="bus-monitor"><span id="bus_monitor"></span>bus_monitor<a class="headerlink" href="#bus-monitor" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/bus_monitor.html">Test results</a></p>
-<h4 id="id1">Testpoints<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
+<h4 id="id1"><span id="testpoints-1"></span>Testpoints<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
 <h5 id="id2"><code class="docutils literal notranslate"><span class="pre">bus_monitor</span></code><a class="headerlink" href="#id2" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/ctrl_bus_monitor/test_bus_monitor.py">bus_monitor</a></p>
 <p>Tests operation of the bus_monitor module along with its sub-modules.
 Performs a number of I3C transactions between a simulated controller
 and a simulated target. Counts start, repeated start and stop events
 reported by bus_monitor. Verifies that the counts match what’s expected.</p>
-<h3 id="bus-rx-flow">bus_rx_flow<a class="headerlink" href="#bus-rx-flow" title="Link to this heading">¶</a></h3>
+<h3 id="bus-rx-flow"><span id="bus_rx_flow"></span>bus_rx_flow<a class="headerlink" href="#bus-rx-flow" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/bus_rx_flow.html">Test results</a></p>
-<h4 id="id3">Testpoints<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
+<h4 id="id3"><span id="testpoints-2"></span>Testpoints<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
 <h5 id="multiple-bit-reads"><code class="docutils literal notranslate"><span class="pre">multiple_bit_reads</span></code><a class="headerlink" href="#multiple-bit-reads" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/bus_rx_flow/test_bus_rx_flow.py">multiple_bit_reads</a></p>
 <p>Drives SCL line with a steady clock, issues multiple bit read
@@ -4579,16 +4593,16 @@ requests, verifies that the module returns correct data sampled
 from the SDA line.</p>
 <h3 id="bus-timers-block-level">Bus timers block-level<a class="headerlink" href="#bus-timers-block-level" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/bus_timers.html">Test results</a></p>
-<h4 id="id4">Testpoints<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
+<h4 id="id4"><span id="testpoints-3"></span>Testpoints<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
 <h5 id="get-status"><code class="docutils literal notranslate"><span class="pre">get_status</span></code><a class="headerlink" href="#get-status" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/ctrl_bus_timers/test_bus_timers.py#L27">bus_timers</a></p>
 <p>Tests the bus_timers module responsible for tracking bus free,
 idle and available states. Triggers the module and verifies if
 the signals corresponding to bus states get asserted after the
 required time period.</p>
-<h3 id="bus-tx-flow">bus_tx_flow<a class="headerlink" href="#bus-tx-flow" title="Link to this heading">¶</a></h3>
+<h3 id="bus-tx-flow"><span id="bus_tx_flow"></span>bus_tx_flow<a class="headerlink" href="#bus-tx-flow" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/bus_tx_flow.html">Test results</a></p>
-<h4 id="id5">Testpoints<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
+<h4 id="id5"><span id="testpoints-4"></span>Testpoints<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
 <h5 id="bit-tx-negedge"><code class="docutils literal notranslate"><span class="pre">bit_tx_negedge</span></code><a class="headerlink" href="#bit-tx-negedge" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/bus_tx_flow/test_bus_tx_flow.py">bit_tx_negedge</a></p>
 <p>Requests the bus_tx_flow module to drive SDA right after SCL falling
@@ -4613,16 +4627,16 @@ edges of SCL. Once the transmission finishes compares sampled data
 with what was requested to be sent.</p>
 <h3 id="ccc">ccc<a class="headerlink" href="#ccc" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/ccc.html">Test results</a></p>
-<h4 id="id6">Testpoints<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
+<h4 id="id6"><span id="testpoints-5"></span>Testpoints<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
 <h5 id="id7"><code class="docutils literal notranslate"><span class="pre">ccc</span></code><a class="headerlink" href="#id7" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/ccc/test_ccc.py">ccc</a></p>
 <p>Instructs the ccc module to begin servicing GETSTATUS CCC. Feeds
 data bytes and bits to the module via its bus_tx/bus_rx interfaces
 to mimic actual I3C transaction. Checks if data bytes received
 correspond to correct GETSTATUS CCC response.</p>
-<h3 id="flow-active">flow_active<a class="headerlink" href="#flow-active" title="Link to this heading">¶</a></h3>
+<h3 id="flow-active"><span id="flow_active"></span>flow_active<a class="headerlink" href="#flow-active" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_flow_active.html">Test results</a></p>
-<h4 id="id8">Testpoints<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h4>
+<h4 id="id8"><span id="testpoints-6"></span>Testpoints<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h4>
 <h5 id="immediate-write"><code class="docutils literal notranslate"><span class="pre">immediate_write</span></code><a class="headerlink" href="#immediate-write" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/flow_active/test_flow_active_immediate_write.py">immediate_write</a></p>
 <p>Testbench:
@@ -4654,9 +4668,9 @@ Verify Private Write with Immediate Data Transfer Command Descriptor (7.2.2.1 TC
 - first fmt_byte is DEV_ADDRESS
 - following DTT fmt_bytes are DATA_BYTES
 - correct stop fmt_flag is generated</p>
-<h3 id="csr-sw-access">csr_sw_access<a class="headerlink" href="#csr-sw-access" title="Link to this heading">¶</a></h3>
+<h3 id="csr-sw-access"><span id="csr_sw_access"></span>csr_sw_access<a class="headerlink" href="#csr-sw-access" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/csr_sw_access.html">Test results</a></p>
-<h4 id="id9">Testpoints<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h4>
+<h4 id="id9"><span id="testpoints-7"></span>Testpoints<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h4>
 <h5 id="read-hci-version-csr"><code class="docutils literal notranslate"><span class="pre">read_hci_version_csr</span></code><a class="headerlink" href="#read-hci-version-csr" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/lib_adapter/test_csr_sw_access.py">read_hci_version_csr</a></p>
 <p>Reads the HCI version CSR and verifies its content.</p>
@@ -4676,17 +4690,17 @@ Verifies that the write did not succeed.</p>
 <h5 id="sequence-csr-write"><code class="docutils literal notranslate"><span class="pre">sequence_csr_write</span></code><a class="headerlink" href="#sequence-csr-write" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/lib_adapter/test_csr_sw_access.py">sequence_csr_write</a></p>
 <p>Performs a sequence of CSR writes. Verifies that each one succeeds.</p>
-<h3 id="descriptor-rx">descriptor_rx<a class="headerlink" href="#descriptor-rx" title="Link to this heading">¶</a></h3>
+<h3 id="descriptor-rx"><span id="descriptor_rx"></span>descriptor_rx<a class="headerlink" href="#descriptor-rx" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/descriptor_rx.html">Test results</a></p>
-<h4 id="id10">Testpoints<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
+<h4 id="id10"><span id="testpoints-8"></span>Testpoints<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
 <h5 id="id11"><code class="docutils literal notranslate"><span class="pre">descriptor_rx</span></code><a class="headerlink" href="#id11" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/ctrl_descriptor_rx/test_descriptor_rx.py#L26">descriptor_rx</a></p>
 <p>Tests the descriptor_rx module responsible for generating TTI RX
 descriptors. The test sends N bytes to the module and verifies
 that it emits a valid descriptor with data length set to N.</p>
-<h3 id="descriptor-tx">descriptor_tx<a class="headerlink" href="#descriptor-tx" title="Link to this heading">¶</a></h3>
+<h3 id="descriptor-tx"><span id="descriptor_tx"></span>descriptor_tx<a class="headerlink" href="#descriptor-tx" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/descriptor_tx.html">Test results</a></p>
-<h4 id="id12">Testpoints<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
+<h4 id="id12"><span id="testpoints-9"></span>Testpoints<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
 <h5 id="id13"><code class="docutils literal notranslate"><span class="pre">descriptor_tx</span></code><a class="headerlink" href="#id13" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/ctrl_descriptor_tx/test_descriptor_tx.py#L22">descriptor_tx</a></p>
 <p>Tests the descriptor_tx module responsible for processing TTI TX
@@ -4696,15 +4710,15 @@ amount of data. Verifies that the module accepted the descriptor
 and allowed the right amount of data bytes to pass through it.</p>
 <h3 id="drivers">drivers<a class="headerlink" href="#drivers" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/drivers.html">Test results</a></p>
-<h4 id="id14">Testpoints<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h4>
+<h4 id="id14"><span id="testpoints-10"></span>Testpoints<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h4>
 <h5 id="test-drivers"><code class="docutils literal notranslate"><span class="pre">test_drivers</span></code><a class="headerlink" href="#test-drivers" title="Link to this heading">¶</a></h5>
 <p>No Tests Implemented</p>
 <p>Tests the I3C PHY module. Loops through all possible states of
 SDA/SCL for OD and PP mode. Checks if driven data matches the
 bus state.</p>
-<h3 id="edge-detector">edge_detector<a class="headerlink" href="#edge-detector" title="Link to this heading">¶</a></h3>
+<h3 id="edge-detector"><span id="edge_detector"></span>edge_detector<a class="headerlink" href="#edge-detector" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/edge_detector.html">Test results</a></p>
-<h4 id="id15">Testpoints<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h4>
+<h4 id="id15"><span id="testpoints-11"></span>Testpoints<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h4>
 <h5 id="pretrigger-with-delay"><code class="docutils literal notranslate"><span class="pre">pretrigger_with_delay</span></code><a class="headerlink" href="#pretrigger-with-delay" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/ctrl_edge_detector/test_edge_detector.py#L51">pretrigger_with_delay</a></p>
 <p>Triggers the edge_detector module before an edge on a bus line,
@@ -4750,9 +4764,9 @@ zero as the configured delay is also set to 0.</p>
 simultaneously. After half of the programmed delay passed the line
 falls back to low. Verifies that the edge was not reported in this
 scenario.</p>
-<h3 id="flow-standby-i3c">flow_standby_i3c<a class="headerlink" href="#flow-standby-i3c" title="Link to this heading">¶</a></h3>
+<h3 id="flow-standby-i3c"><span id="flow_standby_i3c"></span>flow_standby_i3c<a class="headerlink" href="#flow-standby-i3c" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/flow_standby_i3c.html">Test results</a></p>
-<h4 id="id16">Testpoints<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h4>
+<h4 id="id16"><span id="testpoints-12"></span>Testpoints<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h4>
 <h5 id="rx"><code class="docutils literal notranslate"><span class="pre">rx</span></code><a class="headerlink" href="#rx" title="Link to this heading">¶</a></h5>
 <p>Test: rx</p>
 <p>Tests basic operation of the flow_standby_i3c module. The test
@@ -4768,9 +4782,9 @@ ended by bus stop condition.</p>
 <h5 id="i3c-target-fsm"><code class="docutils literal notranslate"><span class="pre">i3c_target_fsm</span></code><a class="headerlink" href="#i3c-target-fsm" title="Link to this heading">¶</a></h5>
 <p>Test: i3c_target_fsm</p>
 <p>Tests basic operation of the i3c_target_fsm module.</p>
-<h3 id="hci-queues">hci_queues<a class="headerlink" href="#hci-queues" title="Link to this heading">¶</a></h3>
+<h3 id="hci-queues"><span id="hci_queues"></span>hci_queues<a class="headerlink" href="#hci-queues" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/hci_queues.html">Test results</a></p>
-<h4 id="id17">Testpoints<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h4>
+<h4 id="id17"><span id="testpoints-13"></span>Testpoints<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h4>
 <h5 id="clear-on-nonempty-resp-queue"><code class="docutils literal notranslate"><span class="pre">clear_on_nonempty_resp_queue</span></code><a class="headerlink" href="#clear-on-nonempty-resp-queue" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/lib_hci_queues/test_clear.py">clear_on_nonempty_resp_queue</a></p>
 <p>Writes to the HCI queue RESET_CONTROL CSR bit which causes HCI
@@ -4880,7 +4894,7 @@ whether the trigger is properly asserted at different levels of
 the queue fill.</p>
 <h3 id="i2c">i2c<a class="headerlink" href="#i2c" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/i2c.html">Test results</a></p>
-<h4 id="id18">Testpoints<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h4>
+<h4 id="id18"><span id="testpoints-14"></span>Testpoints<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h4>
 <h5 id="mem-r"><code class="docutils literal notranslate"><span class="pre">mem_r</span></code><a class="headerlink" href="#mem-r" title="Link to this heading">¶</a></h5>
 <p>Test: mem_r</p>
 <p>TODO: add description</p>
@@ -4893,9 +4907,9 @@ the queue fill.</p>
 <h5 id="wr-restart-rd"><code class="docutils literal notranslate"><span class="pre">wr_restart_rd</span></code><a class="headerlink" href="#wr-restart-rd" title="Link to this heading">¶</a></h5>
 <p>Test: wr_restart_rd</p>
 <p>TODO: add description</p>
-<h3 id="i3c-bus-monitor">i3c_bus_monitor<a class="headerlink" href="#i3c-bus-monitor" title="Link to this heading">¶</a></h3>
+<h3 id="i3c-bus-monitor"><span id="i3c_bus_monitor"></span>i3c_bus_monitor<a class="headerlink" href="#i3c-bus-monitor" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/i3c_bus_monitor.html">Test results</a></p>
-<h4 id="id19">Testpoints<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h4>
+<h4 id="id19"><span id="testpoints-15"></span>Testpoints<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h4>
 <h5 id="bus-monitor-hdr-exit"><code class="docutils literal notranslate"><span class="pre">bus_monitor_hdr_exit</span></code><a class="headerlink" href="#bus-monitor-hdr-exit" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/ctrl_i3c_bus_monitor/test_i3c_bus_monitor.py">bus_monitor_hdr_exit</a></p>
 <p>Verifies that the i3c_bus_monitor module correctly detects HDR
@@ -4910,14 +4924,14 @@ exit. Checks if it reported exactly one HDR exit event.</p>
 i3c_bus_monitor correctly report it detected.</p>
 <h3 id="pec">pec<a class="headerlink" href="#pec" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/pec.html">Test results</a></p>
-<h4 id="id20">Testpoints<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h4>
+<h4 id="id20"><span id="testpoints-16"></span>Testpoints<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h4>
 <h5 id="id21"><code class="docutils literal notranslate"><span class="pre">pec</span></code><a class="headerlink" href="#id21" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/recovery_pec/test_pec.py">pec</a></p>
 <p>Pushes random bytes through the recovery_pec module, compares
 its computed checksum with its correspondent computed in software.</p>
-<h3 id="tti-queues">tti_queues<a class="headerlink" href="#tti-queues" title="Link to this heading">¶</a></h3>
+<h3 id="tti-queues"><span id="tti_queues"></span>tti_queues<a class="headerlink" href="#tti-queues" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/tti_queues.html">Test results</a></p>
-<h4 id="id22">Testpoints<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h4>
+<h4 id="id22"><span id="testpoints-17"></span>Testpoints<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h4>
 <h5 id="tti-tx-capacity-status"><code class="docutils literal notranslate"><span class="pre">tti_tx_capacity_status</span></code><a class="headerlink" href="#tti-tx-capacity-status" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/lib_hci_queues/test_empty.py">tti_tx_capacity_status</a></p>
 <p>Resets the TTI TX queue and verifies that it is empty
@@ -5008,9 +5022,9 @@ the queue fill.</p>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/lib_hci_queues/test_empty.py">tti_ibi_capacity_status</a></p>
 <p>Resets the TTI TX IBI queue and verifies that it is empty
 afterwards.</p>
-<h3 id="width-converter-8ton">width_converter_8toN<a class="headerlink" href="#width-converter-8ton" title="Link to this heading">¶</a></h3>
+<h3 id="width-converter-8ton"><span id="width_converter_8ton"></span>width_converter_8toN<a class="headerlink" href="#width-converter-8ton" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/width_converter_8toN.html">Test results</a></p>
-<h4 id="id26">Testpoints<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h4>
+<h4 id="id26"><span id="testpoints-18"></span>Testpoints<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h4>
 <h5 id="converter"><code class="docutils literal notranslate"><span class="pre">converter</span></code><a class="headerlink" href="#converter" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/width_converter_8toN/test_converter.py#L56">width_converter_8ton_converter</a></p>
 <p>Pushes random byte stream to the converter module. After each
@@ -5022,9 +5036,9 @@ the output data matches the input.</p>
 <p>Feeds M bytes to the module where M is in [1, 2, 3]. Asserts the
 sink_flush_i signal, receives the output word and checks if it
 matches the input data.</p>
-<h3 id="width-converter-nto8">width_converter_Nto8<a class="headerlink" href="#width-converter-nto8" title="Link to this heading">¶</a></h3>
+<h3 id="width-converter-nto8"><span id="width_converter_nto8"></span>width_converter_Nto8<a class="headerlink" href="#width-converter-nto8" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/width_converter_Nto8.html">Test results</a></p>
-<h4 id="id27">Testpoints<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h4>
+<h4 id="id27"><span id="testpoints-19"></span>Testpoints<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h4>
 <h5 id="id28"><code class="docutils literal notranslate"><span class="pre">converter</span></code><a class="headerlink" href="#id28" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/block/width_converter_Nto8/test_converter.py#L56">width_converter_nto8_converter</a></p>
 <p>Pushes random N-bit word stream to the converter module. After each
@@ -5039,7 +5053,7 @@ ceases to output data as expected.</p>
 <h2 id="testplans-for-the-core">Testplans for the core<a class="headerlink" href="#testplans-for-the-core" title="Link to this heading">¶</a></h2>
 <h3 id="controller-i3c-flow">Controller I3C flow<a class="headerlink" href="#controller-i3c-flow" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller.html">Test results</a></p>
-<h4 id="id30">Testpoints<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h4>
+<h4 id="id30"><span id="testpoints-20"></span>Testpoints<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h4>
 <h5 id="typical-i3c-operation"><code class="docutils literal notranslate"><span class="pre">Typical</span> <span class="pre">I3C</span> <span class="pre">operation</span></code><a class="headerlink" href="#typical-i3c-operation" title="Link to this heading">¶</a></h5>
 <p>No Tests Implemented</p>
 <ul class="simple">
@@ -5097,7 +5111,7 @@ Verify simple I3C operation including SETDASA CCC to assign dynamic address, I3C
 </ul>
 <h3 id="controller-ccc-generation">Controller CCC generation<a class="headerlink" href="#controller-ccc-generation" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_ccc.html">Test results</a></p>
-<h4 id="id31">Testpoints<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h4>
+<h4 id="id31"><span id="testpoints-21"></span>Testpoints<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h4>
 <h5 id="controller-ccc-enec-disec-bcast"><code class="docutils literal notranslate"><span class="pre">controller_ccc_enec_disec_bcast</span></code><a class="headerlink" href="#controller-ccc-enec-disec-bcast" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top_controller/test_controller_ccc.py">controller_ccc_enec_disec_bcast</a></p>
 <p>Testbench:
@@ -5370,7 +5384,7 @@ The test reads the targets DCR.</p>
 </ul>
 <h3 id="controller-specific-csr-access-check">Controller-specific CSR access check<a class="headerlink" href="#controller-specific-csr-access-check" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_csr_access.html">Test results</a></p>
-<h4 id="id32">Testpoints<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h4>
+<h4 id="id32"><span id="testpoints-22"></span>Testpoints<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h4>
 <h5 id="test-controller-specific-csr-accesses"><code class="docutils literal notranslate"><span class="pre">Test</span> <span class="pre">controller-specific</span> <span class="pre">CSR</span> <span class="pre">accesses</span></code><a class="headerlink" href="#test-controller-specific-csr-accesses" title="Link to this heading">¶</a></h5>
 <p>Tests:</p>
 <ul class="simple">
@@ -5401,7 +5415,7 @@ Read the CSRs holding the timing values specified in 6.2 Timing Specification (I
 </ul>
 <h3 id="controller-error-generation">Controller error generation<a class="headerlink" href="#controller-error-generation" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_error.html">Test results</a></p>
-<h4 id="id33">Testpoints<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h4>
+<h4 id="id33"><span id="testpoints-23"></span>Testpoints<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h4>
 <h5 id="controller-error-2-no-response-to-broadcast-address-7-h7e"><code class="docutils literal notranslate"><span class="pre">Controller</span> <span class="pre">Error</span> <span class="pre">2:</span> <span class="pre">No</span> <span class="pre">response</span> <span class="pre">to</span> <span class="pre">Broadcast</span> <span class="pre">Address</span> <span class="pre">(7'h7E)</span></code><a class="headerlink" href="#controller-error-2-no-response-to-broadcast-address-7-h7e" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top_controller_err/test_controller_error.py">controller_error_nack_on_bcast</a></p>
 <p>Testbench:
@@ -5578,7 +5592,7 @@ For each interrupt field in the loop:</p>
 </ul>
 <h3 id="controller-generate-hdr-exit-pattern">Controller Generate HDR Exit Pattern<a class="headerlink" href="#controller-generate-hdr-exit-pattern" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_hdr.html">Test results</a></p>
-<h4 id="id34">Testpoints<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h4>
+<h4 id="id34"><span id="testpoints-24"></span>Testpoints<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h4>
 <h5 id="id35"><code class="docutils literal notranslate"><span class="pre">Controller</span> <span class="pre">Generate</span> <span class="pre">HDR</span> <span class="pre">Exit</span> <span class="pre">Pattern</span></code><a class="headerlink" href="#id35" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top_controller/test_controller_hdr_exit.py">controller_gen_hdr_exit_pattern</a></p>
 <p>Testbench:
@@ -5605,13 +5619,13 @@ Generate HDR exit pattern, as per 5.2.1.1.1 I3C Basic Spec.</p>
 </ul>
 <h3 id="controller-hot-join-procedure-for-a-new-target">Controller Hot-Join procedure for a new target<a class="headerlink" href="#controller-hot-join-procedure-for-a-new-target" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_hot_join.html">Test results</a></p>
-<h4 id="id36">Testpoints<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h4>
+<h4 id="id36"><span id="testpoints-25"></span>Testpoints<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h4>
 <h5 id="controller-handle-a-hot-join-request-from-the-target"><code class="docutils literal notranslate"><span class="pre">Controller</span> <span class="pre">Handle</span> <span class="pre">a</span> <span class="pre">Hot-Join</span> <span class="pre">Request</span> <span class="pre">from</span> <span class="pre">the</span> <span class="pre">target</span></code><a class="headerlink" href="#controller-handle-a-hot-join-request-from-the-target" title="Link to this heading">¶</a></h5>
 <p>No Tests Implemented</p>
 <p>Recognize the Hot-Join pattern as specified in 5.1.5 I3C Basic Spec and eventually initiate a ENTDAA CCC to assign a dynamic address to the new target. Perform simple write/read to from target to verify target has joined correctly.</p>
 <h3 id="controller-i2c-transaction">Controller I2C Transaction<a class="headerlink" href="#controller-i2c-transaction" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_i2c.html">Test results</a></p>
-<h4 id="id37">Testpoints<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h4>
+<h4 id="id37"><span id="testpoints-26"></span>Testpoints<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h4>
 <h5 id="i2c-private-write"><code class="docutils literal notranslate"><span class="pre">i2c_private_write</span></code><a class="headerlink" href="#i2c-private-write" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i2c_top_controller/test_i2c_controller.py">i2c_private_write</a></p>
 <p>Testbench:
@@ -5665,7 +5679,7 @@ Check:</p>
 </ul>
 <h3 id="controller-ibi-handling">Controller IBI Handling<a class="headerlink" href="#controller-ibi-handling" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_interrupt.html">Test results</a></p>
-<h4 id="id38">Testpoints<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h4>
+<h4 id="id38"><span id="testpoints-27"></span>Testpoints<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h4>
 <h5 id="controller-ibi-accepted"><code class="docutils literal notranslate"><span class="pre">controller_ibi_accepted</span></code><a class="headerlink" href="#controller-ibi-accepted" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top_controller/test_controller_ibi.py">controller_ibi_accepted</a></p>
 <p>Testbench:
@@ -5742,7 +5756,7 @@ Verify rejecting IBI as per 5.1.6.2 I3C Target Interrupt Request from I3C Basic 
 </ul>
 <h3 id="controller-private-read">Controller Private Read<a class="headerlink" href="#controller-private-read" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_read.html">Test results</a></p>
-<h4 id="id39">Testpoints<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h4>
+<h4 id="id39"><span id="testpoints-28"></span>Testpoints<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h4>
 <h5 id="i3c-private-read-no-edge-case"><code class="docutils literal notranslate"><span class="pre">i3c_private_read_no_edge_case</span></code><a class="headerlink" href="#i3c-private-read-no-edge-case" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top_controller/test_i3c_controller_read_target_write.py">i3c_private_read_no_edge_case</a></p>
 <p>Testbench:
@@ -5848,13 +5862,13 @@ Data Length should be between RX_STAT_THLD<em>4 and RX_QUEUE_DEPTH</em>4.</p>
 </ul>
 <h3 id="controller-resets-target">Controller resets target<a class="headerlink" href="#controller-resets-target" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_reset.html">Test results</a></p>
-<h4 id="id40">Testpoints<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h4>
+<h4 id="id40"><span id="testpoints-29"></span>Testpoints<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h4>
 <h5 id="reset-target"><code class="docutils literal notranslate"><span class="pre">Reset</span> <span class="pre">target</span></code><a class="headerlink" href="#reset-target" title="Link to this heading">¶</a></h5>
 <p>No Tests Implemented</p>
 <p>Reset a target according to 5.1.11 I3C Basic Spec. (using RSTACT CCC)</p>
 <h3 id="controller-private-write">Controller Private Write<a class="headerlink" href="#controller-private-write" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/controller_write.html">Test results</a></p>
-<h4 id="id41">Testpoints<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h4>
+<h4 id="id41"><span id="testpoints-30"></span>Testpoints<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h4>
 <h5 id="i3c-private-write-correct-bus-condition"><code class="docutils literal notranslate"><span class="pre">i3c_private_write_correct_bus_condition</span></code><a class="headerlink" href="#i3c-private-write-correct-bus-condition" title="Link to this heading">¶</a></h5>
 <p>No Tests Implemented</p>
 <p>Testbench:
@@ -6102,7 +6116,7 @@ Verify Private Write as per 7.1.2.1 / 7.1.2.2 TCRI Spec to an individual I3C Tar
 </ul>
 <h3 id="target">Target<a class="headerlink" href="#target" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target.html">Test results</a></p>
-<h4 id="id42">Testpoints<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h4>
+<h4 id="id42"><span id="testpoints-31"></span>Testpoints<a class="headerlink" href="#id42" title="Link to this heading">¶</a></h4>
 <h5 id="i3c-target-write"><code class="docutils literal notranslate"><span class="pre">i3c_target_write</span></code><a class="headerlink" href="#i3c-target-write" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_i3c_target.py">i3c_target_write</a></p>
 <p>Spawns a TTI agent that reads from TTI descriptor and data queues
@@ -6277,7 +6291,7 @@ immediately after the last T-bit (tight timing). Verifies descriptor
 reports exactly 5 bytes (not 4 due to off-by-one).</p>
 <h3 id="data-over-underflow-handling">Data over-/underflow handling<a class="headerlink" href="#data-over-underflow-handling" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_bus_stall.html">Test results</a></p>
-<h4 id="id43">Testpoints<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h4>
+<h4 id="id43"><span id="testpoints-32"></span>Testpoints<a class="headerlink" href="#id43" title="Link to this heading">¶</a></h4>
 <h5 id="reading-from-empty-rx-descriptor-fifo"><code class="docutils literal notranslate"><span class="pre">Reading</span> <span class="pre">from</span> <span class="pre">empty</span> <span class="pre">RX</span> <span class="pre">descriptor</span> <span class="pre">FIFO</span></code><a class="headerlink" href="#reading-from-empty-rx-descriptor-fifo" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_bus_stall.py">empty_rx_desc_read</a></p>
 <p>Perform read bus access to the empty RX descriptor queue,
@@ -6304,7 +6318,7 @@ verify that all transactions has finished.</p>
 verify that all transactions has finished.</p>
 <h3 id="bus-timers-top-level">Bus timers top-level<a class="headerlink" href="#bus-timers-top-level" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_bus_timers.html">Test results</a></p>
-<h4 id="id44">Testpoints<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h4>
+<h4 id="id44"><span id="testpoints-33"></span>Testpoints<a class="headerlink" href="#id44" title="Link to this heading">¶</a></h4>
 <h5 id="stop-condition-starts-the-counter"><code class="docutils literal notranslate"><span class="pre">STOP</span> <span class="pre">condition</span> <span class="pre">starts</span> <span class="pre">the</span> <span class="pre">counter</span></code><a class="headerlink" href="#stop-condition-starts-the-counter" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_bus_timers.py">bus_timers_stop_starts_counter</a></p>
 <p>Verifies that detecting a STOP condition on the I3C bus starts the
@@ -6339,7 +6353,7 @@ detected when held for appropriate duration and whether it doesn’t get detecte
 deasserted before the timing duration.</p>
 <h3 id="ccc-handling">CCC handling<a class="headerlink" href="#ccc-handling" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_ccc.html">Test results</a></p>
-<h4 id="id45">Testpoints<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h4>
+<h4 id="id45"><span id="testpoints-34"></span>Testpoints<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h4>
 <h5 id="ccc-getstatus"><code class="docutils literal notranslate"><span class="pre">ccc_getstatus</span></code><a class="headerlink" href="#ccc-getstatus" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_ccc.py">ccc_getstatus</a></p>
 <p>The test reads PENDING_INTERRUPT field from the TTI INTERRUPT
@@ -6696,9 +6710,21 @@ access from both interfaces.</p>
 <p>Perform the ENTDAA procedure, inject parity errors to offered addresses.
 Validate no address with a parity error was assigned.
 Disable parity checking and validate that addresses are assigned despite the error.</p>
+<h5 id="ccc-nack-direct-static-addr"><code class="docutils literal notranslate"><span class="pre">ccc_nack_direct_static_addr</span></code><a class="headerlink" href="#ccc-nack-direct-static-addr" title="Link to this heading">¶</a></h5>
+<p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_ccc.py">ccc_nack_direct_static_addr</a></p>
+<p>Perform direct GETBCR CCCs to the static addresses of the main and virtual target,
+ensure that these CCCs are NACKed.
+Perform SETDASA to assign dynamic addresses to both targets, ensure that address
+assignment was ACKed.
+Perform SETDASA again with the same addresses, ensure that the second SETDASA CCC
+was NACKed by both targets.
+Perform direct GETBCR CCCs to the static addresses of the main and virtual target,
+ensure that these CCCs are NACKed.
+Perform direct GETBCR CCCs to the dynamic addresses of the main and virtual target,
+ensure that these CCCs are ACKed.</p>
 <h3 id="csr-access-check">CSR access check<a class="headerlink" href="#csr-access-check" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_csr_access.html">Test results</a></p>
-<h4 id="id46">Testpoints<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h4>
+<h4 id="id46"><span id="testpoints-35"></span>Testpoints<a class="headerlink" href="#id46" title="Link to this heading">¶</a></h4>
 <h5 id="test-csr-accesses"><code class="docutils literal notranslate"><span class="pre">Test</span> <span class="pre">CSR</span> <span class="pre">accesses</span></code><a class="headerlink" href="#test-csr-accesses" title="Link to this heading">¶</a></h5>
 <p>Tests:</p>
 <ul class="simple">
@@ -6760,7 +6786,7 @@ The CSR fields should be Read-Only while the STBY_CR_ENABLE_INIT field in regist
 </ul>
 <h3 id="empty-queue-read-handling">Empty queue read handling<a class="headerlink" href="#empty-queue-read-handling" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_empty_queue.html">Test results</a></p>
-<h4 id="id47">Testpoints<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h4>
+<h4 id="id47"><span id="testpoints-36"></span>Testpoints<a class="headerlink" href="#id47" title="Link to this heading">¶</a></h4>
 <h5 id="normal-read-empty-rx-desc-queue"><code class="docutils literal notranslate"><span class="pre">normal_read_empty_rx_desc_queue</span></code><a class="headerlink" href="#normal-read-empty-rx-desc-queue" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_empty_queue_read.py">normal_read_empty_rx_desc_queue</a></p>
 <p>Read TTI RX_DESC_QUEUE_PORT when empty in normal mode. Must complete
@@ -6816,7 +6842,7 @@ recovery interface. In parallel, monitors the RTL signal
 tti_rx_depth to verify data flow observation.</p>
 <h3 id="enter-and-exit-hdr-mode">Enter and exit HDR mode<a class="headerlink" href="#enter-and-exit-hdr-mode" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_hdr.html">Test results</a></p>
-<h4 id="id48">Testpoints<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h4>
+<h4 id="id48"><span id="testpoints-37"></span>Testpoints<a class="headerlink" href="#id48" title="Link to this heading">¶</a></h4>
 <h5 id="enter-and-exit-hdr-ddr-mode"><code class="docutils literal notranslate"><span class="pre">Enter</span> <span class="pre">and</span> <span class="pre">exit</span> <span class="pre">HDR-DDR</span> <span class="pre">mode</span></code><a class="headerlink" href="#enter-and-exit-hdr-ddr-mode" title="Link to this heading">¶</a></h5>
 <p>Tests:</p>
 <ul class="simple">
@@ -6858,7 +6884,7 @@ the HDR timeout timer is enabled.</p>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_enter_exit_hdr_mode.py">cycle_all_hdr_modes</a></p>
 <h3 id="ibi-handling">IBI handling<a class="headerlink" href="#ibi-handling" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_ibi.html">Test results</a></p>
-<h4 id="id49">Testpoints<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h4>
+<h4 id="id49"><span id="testpoints-38"></span>Testpoints<a class="headerlink" href="#id49" title="Link to this heading">¶</a></h4>
 <h5 id="ibi-accept-read-all-data"><code class="docutils literal notranslate"><span class="pre">ibi_accept_read_all_data</span></code><a class="headerlink" href="#ibi-accept-read-all-data" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_ibi.py">ibi_accept_read_all_data</a></p>
 <p>Accept IBI, read all data bytes. Exercises MDB-only and various
@@ -7054,7 +7080,7 @@ it impractical to guarantee VIP wins on every attempt.</p>
 <p>No Tests Implemented</p>
 <h3 id="target-interrupts">Target interrupts<a class="headerlink" href="#target-interrupts" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_interrupts.html">Test results</a></p>
-<h4 id="id50">Testpoints<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h4>
+<h4 id="id50"><span id="testpoints-39"></span>Testpoints<a class="headerlink" href="#id50" title="Link to this heading">¶</a></h4>
 <h5 id="rx-desc-stat"><code class="docutils literal notranslate"><span class="pre">rx_desc_stat</span></code><a class="headerlink" href="#rx-desc-stat" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_interrupts.py">rx_desc_stat</a></p>
 <p>Enables RX_DESC_STAT TTI interrupt, checks if the irq_o signal is
@@ -7110,9 +7136,16 @@ RX descriptor FIFO.</p>
 <li><p>bulk_interrupt_toggle- interrupt_traffic_scenarios- specific_interrupt_force</p></li>
 </ul>
 <p>TODO: add description</p>
+<h5 id="tx-desc-stat-virtual-device-masked"><code class="docutils literal notranslate"><span class="pre">tx_desc_stat_virtual_device_masked</span></code><a class="headerlink" href="#tx-desc-stat-virtual-device-masked" title="Link to this heading">¶</a></h5>
+<p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_interrupts.py">tx_desc_stat_virtual_device_masked</a></p>
+<p>Ensures that irq_o is deasserted. Enables the TX_DESC_STAT_EN TTI
+interrupt. Issues a private read to the main target and checks that
+the TX_DESC_STAT interrupt was asserted. Clears the interrupt via the
+INTERRUPT_STATUS CSR. Issues a private read to the virtual target and
+ensures that no interrupt was asserted.</p>
 <h3 id="recovery-mode-tests">Recovery mode tests<a class="headerlink" href="#recovery-mode-tests" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_recovery.html">Test results</a></p>
-<h4 id="id51">Testpoints<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h4>
+<h4 id="id51"><span id="testpoints-40"></span>Testpoints<a class="headerlink" href="#id51" title="Link to this heading">¶</a></h4>
 <h5 id="virtual-write"><code class="docutils literal notranslate"><span class="pre">virtual_write</span></code><a class="headerlink" href="#virtual-write" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_recovery.py">virtual_write</a></p>
 <p>Tests CSR write(s) through recovery protocol using the virtual
@@ -7507,7 +7540,7 @@ PEC, data length, and NACK status. Exposes data races,
 coherency bugs, or FSM hangs under concurrent access.</p>
 <h3 id="recovery-bypass">Recovery bypass<a class="headerlink" href="#recovery-bypass" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_recovery_bypass.html">Test results</a></p>
-<h4 id="id52">Testpoints<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h4>
+<h4 id="id52"><span id="testpoints-41"></span>Testpoints<a class="headerlink" href="#id52" title="Link to this heading">¶</a></h4>
 <h5 id="simple-write-read"><code class="docutils literal notranslate"><span class="pre">simple_write_read</span></code><a class="headerlink" href="#simple-write-read" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_bypass.py">indirect_fifo_write</a></p>
 <p>Verify basic bypass functionality</p>
@@ -7591,9 +7624,9 @@ MCU to interact with the I3C Core and Caliptra RoT.</p>
 send random I3C traffic and assert all I3C packets are NACKed.
 Switch to I3C mode and send regular I3C traffic, make sure it is handled correctly.
 The test should cover corner cases where the switch happens in the middle of an I3C transaction.</p>
-<h3 id="target-peripheral-reset">target_peripheral_reset<a class="headerlink" href="#target-peripheral-reset" title="Link to this heading">¶</a></h3>
+<h3 id="target-peripheral-reset"><span id="target_peripheral_reset"></span>target_peripheral_reset<a class="headerlink" href="#target-peripheral-reset" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_reset.html">Test results</a></p>
-<h4 id="id53">Testpoints<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h4>
+<h4 id="id53"><span id="testpoints-42"></span>Testpoints<a class="headerlink" href="#id53" title="Link to this heading">¶</a></h4>
 <h5 id="id54"><code class="docutils literal notranslate"><span class="pre">target_peripheral_reset</span></code><a class="headerlink" href="#id54" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_target_reset.py">target_peripheral_reset</a></p>
 <p>Issues I3C target reset pattern and verifies successful peripheral reset.</p>
@@ -7669,7 +7702,7 @@ if the detector can keep up with fast transitions.</p>
 transitions and verify correct behavior under varied conditions.</p>
 <h3 id="target-error-detection">Target error detection<a class="headerlink" href="#target-error-detection" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_te_errors.html">Test results</a></p>
-<h4 id="id55">Testpoints<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h4>
+<h4 id="id55"><span id="testpoints-43"></span>Testpoints<a class="headerlink" href="#id55" title="Link to this heading">¶</a></h4>
 <h5 id="te0-errors"><code class="docutils literal notranslate"><span class="pre">te0_errors</span></code><a class="headerlink" href="#te0-errors" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_te_errors.py">te0_errors</a></p>
 <p>TE0 error: reserved broadcast address triggers HDR error mode and
@@ -7755,7 +7788,7 @@ The tests cover counters for:</p>
 </ul>
 <h3 id="tsco-timing-verification">tSCO timing verification<a class="headerlink" href="#tsco-timing-verification" title="Link to this heading">¶</a></h3>
 <p><a class="external reference" href="./sim-results/target_tsco.html">Test results</a></p>
-<h4 id="id56">Testpoints<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h4>
+<h4 id="id56"><span id="testpoints-44"></span>Testpoints<a class="headerlink" href="#id56" title="Link to this heading">¶</a></h4>
 <h5 id="tsco-write-ack-handoff"><code class="docutils literal notranslate"><span class="pre">tsco_write_ack_handoff</span></code><a class="headerlink" href="#tsco-write-ack-handoff" title="Link to this heading">¶</a></h5>
 <p>Test: <a class="reference external" href="https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_tsco_violation.py">tsco_write_ack_handoff</a></p>
 <p>PROSECUTOR TEST: Verifies tSCO timing on write-ACK handoff.
@@ -7777,7 +7810,7 @@ that specific transaction.</p>
   <small>
     
       Last update:
-      2026-09-03
+      2026-12-08
     
   </small>
 </div>

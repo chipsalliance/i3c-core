@@ -607,7 +607,7 @@ Implementation based on this specification should provide a list of known memory
 <p>In order to increase security of the solution, the offsets are provided, so software may choose to skip the discovery mechanism. This specification is compliant with the original specification, so the mechanism of discovery can still be used, if needed.</p>
 </div>
 <h2 id="extended-capabilities">Extended Capabilities<a class="headerlink" href="#extended-capabilities" title="Link to this heading">¶</a></h2>
-<h3 id="standby-controller-mode-0x12">Standby Controller Mode - 0x12<a class="headerlink" href="#standby-controller-mode-0x12" title="Link to this heading">¶</a></h3>
+<h3 id="standby-controller-mode-0x12"><span id="standby-controller-mode---0x12"></span>Standby Controller Mode - 0x12<a class="headerlink" href="#standby-controller-mode-0x12" title="Link to this heading">¶</a></h3>
 <p>The Standby Controller Mode follows the <span class="xref std std-term">I3C HCI spec</span>:</p>
 <ul class="simple">
 <li><p>Chapter 6 Theory of Operation</p>
@@ -664,9 +664,9 @@ Implementation based on this specification should provide a list of known memory
 </tr>
 </tbody>
 </table>
-<h3 id="controller-config-0x02">Controller Config - 0x02<a class="headerlink" href="#controller-config-0x02" title="Link to this heading">¶</a></h3>
+<h3 id="controller-config-0x02"><span id="controller-config---0x02"></span>Controller Config - 0x02<a class="headerlink" href="#controller-config-0x02" title="Link to this heading">¶</a></h3>
 <p>The Controller Config Capability follows section 7.7.3 of the <span class="xref std std-term">I3C HCI spec</span>.</p>
-<h3 id="secure-firmware-recovery-interface-0xc0">Secure Firmware Recovery Interface - 0xC0<a class="headerlink" href="#secure-firmware-recovery-interface-0xc0" title="Link to this heading">¶</a></h3>
+<h3 id="secure-firmware-recovery-interface-0xc0"><span id="secure-firmware-recovery-interface---0xc0"></span>Secure Firmware Recovery Interface - 0xC0<a class="headerlink" href="#secure-firmware-recovery-interface-0xc0" title="Link to this heading">¶</a></h3>
 <p>This section is based on the Open Compute Project Secure Firmware Recovery, Version 1.1-rc5 and the I3C Target Recovery Specification.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">EXTCAP_HEADER</span></code> is located at the <code class="docutils literal notranslate"><span class="pre">SEC_FW_RECOVERY_OFFSET</span></code> memory offset.
 The registers are aligned to DWORD size (4 bytes), unless specified otherwise.</p>
@@ -763,7 +763,7 @@ The registers are aligned to DWORD size (4 bytes), unless specified otherwise.</
 </tr>
 </tbody>
 </table>
-<h3 id="soc-management-interface-0xc1">SoC Management Interface - 0xC1<a class="headerlink" href="#soc-management-interface-0xc1" title="Link to this heading">¶</a></h3>
+<h3 id="soc-management-interface-0xc1"><span id="soc-management-interface---0xc1"></span>SoC Management Interface - 0xC1<a class="headerlink" href="#soc-management-interface-0xc1" title="Link to this heading">¶</a></h3>
 <p>The SoC Management Interface is provided to enable additional configuration capabilities to the system integrator, e.g. programability of PHY Devices.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">SOC_MGMT_EXTCAP_HEADER</span></code> is located at the <code class="docutils literal notranslate"><span class="pre">SOC_MGMT_SECTION_OFFSET</span></code> memory offset.
 The registers are aligned to DWORD size (4 bytes), unless specified otherwise.</p>
@@ -820,7 +820,7 @@ The registers are aligned to DWORD size (4 bytes), unless specified otherwise.</
 </table>
 <p>Details of the operation are implementation specific.
 It is permissible to implement all registers as generic RW registers.</p>
-<h3 id="target-transaction-interface-0xc4">Target Transaction Interface - 0xC4<a class="headerlink" href="#target-transaction-interface-0xc4" title="Link to this heading">¶</a></h3>
+<h3 id="target-transaction-interface-0xc4"><span id="target-transaction-interface---0xc4"></span>Target Transaction Interface - 0xC4<a class="headerlink" href="#target-transaction-interface-0xc4" title="Link to this heading">¶</a></h3>
 <p>The Target Transaction Interface (TTI) provides additional registers and queues to enable data flow for Devices configured in the Target Mode.
 This specification is meant for Standby Controllers which are capable of operating in Target Mode, therefore implementations are required to advertise the TTI by setting the <code class="docutils literal notranslate"><span class="pre">Target_XACT_SUPPORT</span></code> field of <code class="docutils literal notranslate"><span class="pre">STBY_CR_CAPABILITIES</span></code>.</p>
 <div class="admonition note">
@@ -979,7 +979,7 @@ Software-issued reset of the queues contents is also possible.</p>
   <small>
     
       Last update:
-      2026-09-03
+      2026-12-08
     
   </small>
 </div>

@@ -526,7 +526,7 @@ The <a class="reference external" href="https://opentitan.org/book/hw/ip/i2c/ind
 <p><span class="caption-number">Figure 3 </span><span class="caption-text"><span class="caption-text">
 Block diagram of the I3C PHY Layer</span><a class="headerlink" href="#i3c-phy" title="Permalink to this image">¶</a></figcaption>
 </figure>
-<h3 id="sda-and-scl-lines-5-1-3-1">SDA and SCL lines (5.1.3.1)<a class="headerlink" href="#sda-and-scl-lines-5-1-3-1" title="Link to this heading">¶</a></h3>
+<h3 id="sda-and-scl-lines-5-1-3-1"><span id="sda-and-scl-lines-5131"></span>SDA and SCL lines (5.1.3.1)<a class="headerlink" href="#sda-and-scl-lines-5-1-3-1" title="Link to this heading">¶</a></h3>
 <p>Both I2C and I3C datasheets specify that SDA and SCL lines should be bidirectional, connected to an active Open Drain class Pull-Up.
 Bus lines should be HIGH unless any device ties them to the GROUND.</p>
 <div class="admonition note">
@@ -558,7 +558,7 @@ Switching from output to input is enough to achieve signals asserted HIGH.</p>
 Cocotb requires a wrapper to interact properly with an <code class="docutils literal notranslate"><span class="pre">inout</span></code>, which is described in <a class="reference external" href="https://github.com/cocotb/cocotb/discussions/3506">Cocotb discussion #3506</a>.
 Considering these limitations, PHY is being tested functionally using Cocotb and tri-state logic.
 Additionally, there is an RTL testbench run in Verilator and Icarus simulators that checks whether High-Z is set properly on I3C bus lines when the controller requests a high bus state.</p>
-<h3 id="clock-synchronization-5-1-7">Clock synchronization (5.1.7)<a class="headerlink" href="#clock-synchronization-5-1-7" title="Link to this heading">¶</a></h3>
+<h3 id="clock-synchronization-5-1-7"><span id="clock-synchronization-517"></span>Clock synchronization (5.1.7)<a class="headerlink" href="#clock-synchronization-5-1-7" title="Link to this heading">¶</a></h3>
 <p>The entire core functions in a single clock domain - all I3C bus signals are sampled with this clock.</p>
 <h3 id="i3c-timing-configuration">I3C timing configuration<a class="headerlink" href="#i3c-timing-configuration" title="Link to this heading">¶</a></h3>
 <p>The core implements 4 CSRs for controlling timings of the I3C bus:</p>
@@ -631,7 +631,7 @@ both high and low.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">ctrl_sda_oe_i</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">ctrl_sda_oe_o</span></code> (output enable passthrough)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sel_od_pp_i</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">sel_od_pp_o</span></code> (drive mode passthrough)</p></li>
 </ul>
-<h3 id="i-o-signal-routing-constraints">I/O Signal Routing Constraints<a class="headerlink" href="#i-o-signal-routing-constraints" title="Link to this heading">¶</a></h3>
+<h3 id="i-o-signal-routing-constraints"><span id="io-signal-routing-constraints"></span>I/O Signal Routing Constraints<a class="headerlink" href="#i-o-signal-routing-constraints" title="Link to this heading">¶</a></h3>
 <p>All six I3C bus I/O signals (<code class="docutils literal notranslate"><span class="pre">scl_i</span></code>, <code class="docutils literal notranslate"><span class="pre">sda_i</span></code>, <code class="docutils literal notranslate"><span class="pre">scl_o</span></code>, <code class="docutils literal notranslate"><span class="pre">sda_o</span></code>, <code class="docutils literal notranslate"><span class="pre">scl_oe</span></code>, <code class="docutils literal notranslate"><span class="pre">sda_oe</span></code>)
 must be routed together in physical design. The two-flop synchronizers
 (<code class="docutils literal notranslate"><span class="pre">scl_synchronizer</span></code>, <code class="docutils literal notranslate"><span class="pre">sda_synchronizer</span></code>) and the output-path flops should be placed
@@ -658,7 +658,7 @@ and must be stable before the pad switches drive state.</p>
   <small>
     
       Last update:
-      2026-09-03
+      2026-12-08
     
   </small>
 </div>

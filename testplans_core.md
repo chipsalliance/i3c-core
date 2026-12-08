@@ -2086,6 +2086,21 @@ Perform the ENTDAA procedure, inject parity errors to offered addresses.
 Validate no address with a parity error was assigned.
 Disable parity checking and validate that addresses are assigned despite the error.
 
+### `ccc_nack_direct_static_addr`
+
+Test: [ccc_nack_direct_static_addr](https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_ccc.py)
+
+Perform direct GETBCR CCCs to the static addresses of the main and virtual target,
+ensure that these CCCs are NACKed.
+Perform SETDASA to assign dynamic addresses to both targets, ensure that address
+assignment was ACKed.
+Perform SETDASA again with the same addresses, ensure that the second SETDASA CCC
+was NACKed by both targets.
+Perform direct GETBCR CCCs to the static addresses of the main and virtual target,
+ensure that these CCCs are NACKed.
+Perform direct GETBCR CCCs to the dynamic addresses of the main and virtual target,
+ensure that these CCCs are ACKed.
+
 
 # CSR access check
 
@@ -2733,6 +2748,16 @@ Tests:
 - bulk_interrupt_toggle- interrupt_traffic_scenarios- specific_interrupt_force
 
 TODO: add description
+
+### `tx_desc_stat_virtual_device_masked`
+
+Test: [tx_desc_stat_virtual_device_masked](https://github.com/chipsalliance/i3c-core/tree/main//verification/cocotb/top/lib_i3c_top/test_interrupts.py)
+
+Ensures that irq_o is deasserted. Enables the TX_DESC_STAT_EN TTI
+interrupt. Issues a private read to the main target and checks that
+the TX_DESC_STAT interrupt was asserted. Clears the interrupt via the
+INTERRUPT_STATUS CSR. Issues a private read to the virtual target and
+ensures that no interrupt was asserted.
 
 
 # Recovery mode tests

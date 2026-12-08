@@ -840,7 +840,7 @@ Next, it issues a repeated start and begins a private read transaction.
 The device responds by sending data length LSB and MSB bytes, followed by the data and PEC.</p>
 <h2 id="recovery-handler-operation">Recovery handler operation<a class="headerlink" href="#recovery-handler-operation" title="Link to this heading">¶</a></h2>
 <p>The main job of the Recovery Handler is providing hardware means for an active controller to access CSRs relevant to the recovery operation.</p>
-<h3 id="id4">CSR write<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<h3 id="id4"><span id="csr-write-1"></span>CSR write<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <p>When the Recovery Initiator writes to a CSR through I3C, the handler receives
 the command byte, two length bytes, payload data, and a trailing PEC byte. The
 PEC is computed over CMD + LEN + DATA using CRC-8. The handler validates the
@@ -912,7 +912,7 @@ updates the target CSR fields.</p>
 <p>For <code class="docutils literal notranslate"><span class="pre">INDIRECT_FIFO_DATA</span></code> write commands, the handler passes data directly
 to the Indirect FIFO without processing. The handler updates the FIFO
 write pointer in <code class="docutils literal notranslate"><span class="pre">INDIRECT_FIFO_STATUS</span></code> as data is written.</p>
-<h3 id="id5">CSR read<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<h3 id="id5"><span id="csr-read-1"></span>CSR read<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <p>A CSR read begins with the command byte and PEC checksum in the write
 phase. After PEC validation, the handler queues a TX descriptor before the
 Repeated Start. The transmit logic then sends the CSR length, data, and a
@@ -924,7 +924,7 @@ computed TX PEC checksum.</p>
   <small>
     
       Last update:
-      2026-09-03
+      2026-12-08
     
   </small>
 </div>
