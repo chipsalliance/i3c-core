@@ -65,8 +65,8 @@ module read_queue #(
     empty_entries = FifoDepthWidth'(Depth) - fifo_depth;
 
     if (ThldIsPow == 0) begin
-      start_thld_trig_o = |start_thld_i && (empty_entries >= FifoDepthWidth'(start_thld_i));
-      ready_thld_trig_o = |ready_thld_o && (fifo_depth >= FifoDepthWidth'(ready_thld_o));
+      start_thld_trig_o = |start_thld_i && (32'(empty_entries) >= 32'(start_thld_i));
+      ready_thld_trig_o = |ready_thld_o && (32'(fifo_depth) >= 32'(ready_thld_o));
     end else begin
       start_thld_trig_o = 32'(empty_entries) >= (32'd1 << (start_thld_i + 1));
       ready_thld_trig_o = 32'(fifo_depth) >= (32'd1 << (ready_thld_o + 1));
