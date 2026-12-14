@@ -69,10 +69,8 @@ module write_queue #(
       start_thld_trig_o = |start_thld_i && (fifo_depth >= FifoDepthWidth'(start_thld_i));
       ready_thld_trig_o = |ready_thld_o && (empty_entries >= FifoDepthWidth'(ready_thld_o));
     end else begin
-      start_thld_trig_o = |start_thld_i &&
-                          (fifo_depth >= FifoDepthWidth'(1 << (FifoDepthWidth'(start_thld_i) + 1)));
-      ready_thld_trig_o = |ready_thld_o &&
-                          (empty_entries >= FifoDepthWidth'(1 << (FifoDepthWidth'(ready_thld_o) + 1)));
+      start_thld_trig_o = 32'(fifo_depth) >= (32'd1 << (start_thld_i + 1));
+      ready_thld_trig_o = 32'(empty_entries) >= (32'd1 << (ready_thld_o + 1));
     end
   end : trigger_threshold
 
