@@ -37,6 +37,18 @@ The defaults match the `axi_bypass` YAML profile. The `axi` profile additionally
 
 The AXI interface instances must have address, data, USER, and ID widths matching `AxiAddrWidth`, `AxiDataWidth`, `AxiUserWidth`, and `AxiIdWidth`. The CSR address/data widths default to the constants in `I3CCSR_pkg`; parameter overrides must remain consistent with the generated register block.
 
+## Clocking and reset
+
+The core has one clock, `clk_i`, and one reset, `rst_ni`. All core logic, including the generated CSR block, the AXI/AHB adapters, the queues, and the SCL/SDA two-flop input synchronizers, is clocked by the rising edge of `clk_i`. SCL and SDA are sampled as data; no flop is clocked by a bus-derived clock. The core contains no clock gates and no reset synchronizer.
+
+`rst_ni` is an active-low synchronous reset. Every i3c-core flop samples it on the rising edge of `clk_i`; it has no asynchronous effect. The input synchronizers, the queue FIFOs, and the AXI/AHB subordinate logic are Caliptra RTL primitives and use the reset style of the Caliptra RTL release in use. The integrator must meet these requirements:
+
+* `clk_i` must be running while `rst_ni` is low.
+* `rst_ni` must stay low for at least 2 rising edges of `clk_i`. The second edge guarantees reset if the assertion was not timed to `clk_i`.
+* `rst_ni` deassertion must be synchronous to `clk_i` and meet its setup and hold timing.
+* Flop-driven outputs, including `sda_oe`, `sda_o`, `scl_o`, and `sel_od_pp_o`, are undefined until the first `clk_i` rising edge with `rst_ni` low. The integrator must keep the I3C pads in a safe state, such as SDA and SCL released, until that edge.
+
+The DAT and DCT memories have no reset; their contents are undefined after reset. The CSRs reset through `hwif_in.rst_ni`, which the RDL declares without the `async` property.
 
 ## System Bus
 

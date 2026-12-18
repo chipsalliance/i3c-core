@@ -45,7 +45,7 @@ module bus_timers
   assign reset_counter = bus_start_i | ~enable_i | in_hdr_mode_i;
 
   // Track if we've seen STOP (and should be counting)
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_count_enable
+  always_ff @(posedge clk_i) begin : proc_count_enable
     if (!rst_ni) begin
       count_enable <= '0;
     end else begin
@@ -59,7 +59,7 @@ module bus_timers
     end
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_counter
+  always_ff @(posedge clk_i) begin : proc_counter
     if (!rst_ni) begin
       bus_state_counter <= '0;
     end else begin

@@ -157,7 +157,7 @@ module configuration #(
     hwif_out_i.I3C_EC.StdbyCtrlMode.STBY_CR_VIRT_DEVICE_ADDR.VIRT_DYNAMIC_ADDR_VALID.value;
   assign virtual_target_dyn_addr_o = hwif_out_i.I3C_EC.StdbyCtrlMode.STBY_CR_VIRT_DEVICE_ADDR.VIRT_DYNAMIC_ADDR.value;
 
-  always @(posedge clk_i or negedge rst_ni) begin : mrl_mwl
+  always @(posedge clk_i) begin : mrl_mwl
     if (~rst_ni) begin
       get_mwl_o  <= 16'(RxFifoDepth << 2);
       get_mrl_o  <= 16'(TxFifoDepth << 2);

@@ -297,7 +297,7 @@ module controller_standby_i3c
   // 1 - CCC
   xfer_mux_sel_e xfer_mux_sel;
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (~rst_ni) begin
       xfer_mux_sel <= Fsm;
     end else if (ccc_handoff != CccNone) begin

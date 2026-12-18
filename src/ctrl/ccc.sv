@@ -533,7 +533,7 @@ module ccc
   // ===========================================================================
   // COMMAND CODE REGISTRATION
   // ===========================================================================
-  always_ff @(posedge clk_i or negedge rst_ni) begin : register_command_code
+  always_ff @(posedge clk_i) begin : register_command_code
     if (~rst_ni) begin
       command_code <= ccc_cmd_e'('0);
       command_code_valid <= 1'b0;
@@ -633,7 +633,7 @@ module ccc
   assign capture_tbit_data = bus_rx_rsp_i.done && !tbit_rx_state;
 
   // Compute expected T-bit (odd parity)
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (~rst_ni) begin
       tbit_rx_expected_value <= '0;
     end else begin
@@ -664,7 +664,7 @@ module ccc
   // ===========================================================================
   // DEFINING BYTE REGISTRATION
   // ===========================================================================
-  always_ff @(posedge clk_i or negedge rst_ni) begin : register_defining_byte
+  always_ff @(posedge clk_i) begin : register_defining_byte
     if (~rst_ni) begin
       defining_byte <= '0;
       defining_byte_valid <= '0;
@@ -798,7 +798,7 @@ module ccc
   // ===========================================================================
   // TARGET ADDRESS CAPTURE (Direct CCC Frame 5)
   // ===========================================================================
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_target_addr
+  always_ff @(posedge clk_i) begin : proc_target_addr
     if (~rst_ni) begin
       target_addr <= '0;
       target_rnw  <= '0;
@@ -824,7 +824,7 @@ module ccc
   // ===========================================================================
   // DATA RECEPTION
   // ===========================================================================
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_rx_data
+  always_ff @(posedge clk_i) begin : proc_rx_data
     if (~rst_ni) begin
       rx_data <= '0;
     end else if (capture_rx_data) begin
@@ -1233,7 +1233,7 @@ module ccc
   // ===========================================================================
   // FSM STATE REGISTER
   // ===========================================================================
-  always_ff @(posedge clk_i or negedge rst_ni) begin : state_transition
+  always_ff @(posedge clk_i) begin : state_transition
     if (!rst_ni) begin
       state_q <= WaitCCC;
     end else begin
@@ -1245,7 +1245,7 @@ module ccc
   // TX BYTE COUNTER (for multi-byte GET responses)
   // ===========================================================================
   // Counts up from 0: byte 0 is first byte sent, byte (tx_byte_total-1) is last
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_tx_byte_num
+  always_ff @(posedge clk_i) begin : proc_tx_byte_num
     if (~rst_ni) begin
       tx_byte_num <= '0;
     end else begin
@@ -1261,7 +1261,7 @@ module ccc
   // RX BYTE COUNTER (for multi-byte SET commands)
   // ===========================================================================
   // Counts up from 0: byte 0 is first byte received, byte 1 is second, etc.
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_rx_byte_num
+  always_ff @(posedge clk_i) begin : proc_rx_byte_num
     if (~rst_ni) begin
       rx_byte_num <= '0;
     end else begin
@@ -1274,7 +1274,7 @@ module ccc
   assign rx_data_last_byte = (rx_byte_total != 0) && (rx_byte_num == rx_byte_total - 1);
 
   // Keep a message's length stable if firmware updates BCR while it is in flight.
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_mrl_capability
+  always_ff @(posedge clk_i) begin : proc_mrl_capability
     if (~rst_ni) begin
       mrl_has_ibi_q <= 1'b0;
     end else if (cmd_tbit_valid && (command_code == CCC_BCAST_SETMRL)) begin
@@ -1589,7 +1589,7 @@ module ccc
   // ---------------------------------------------------------------------------
   // Sequential logic: Register the next values
   // ---------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_set_ccc
+  always_ff @(posedge clk_i) begin : proc_set_ccc
     if (~rst_ni) begin
       set_dasa_valid   <= 1'b0;
       set_dasa_addr    <= '0;
@@ -1669,7 +1669,7 @@ module ccc
   // ---------------------------------------------------------------------------
   // Sequential logic: Register the next values
   // ---------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_bcast_no_data_ccc
+  always_ff @(posedge clk_i) begin : proc_bcast_no_data_ccc
     if (~rst_ni) begin
       rstdaa_o            <= 1'b0;
       set_aasa_valid      <= 1'b0;
@@ -1778,7 +1778,7 @@ module ccc
   // ---------------------------------------------------------------------------
   // Sequential logic: RSTACT registers
   // ---------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_rstact_seq
+  always_ff @(posedge clk_i) begin : proc_rstact_seq
     if (~rst_ni) begin
       rstact_armed_q     <= 1'b0;
       rstact_clear_pending_q <= 1'b0;
@@ -1848,7 +1848,7 @@ module ccc
   //   - TE0 error (invalid reserved address), OR
   //   - TE1 error (CCC command parity error)
   // Exit HDR mode when the exit HDR pattern is detected on the bus.
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_hdr_mode
+  always_ff @(posedge clk_i) begin : proc_hdr_mode
     if (~rst_ni) begin
       in_hdr_mode <= 1'b0;
     end else begin
@@ -1864,7 +1864,7 @@ module ccc
 
   // Track whether HDR mode was entered due to TE0/TE1 error (not CCC command).
   // Used to gate the optional 60µs recovery timer (I3C spec §5.1.10.1.9).
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_hdr_err_mode
+  always_ff @(posedge clk_i) begin : proc_hdr_err_mode
     if (~rst_ni) begin
       in_hdr_err_mode <= 1'b0;
     end else begin

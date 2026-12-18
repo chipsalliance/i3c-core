@@ -516,7 +516,7 @@ module recovery_receiver
   //----------------------------------------------------------------------------
   // State Register
   //----------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       state_q <= Idle;
     end else begin
@@ -529,7 +529,7 @@ module recovery_receiver
   //----------------------------------------------------------------------------
   // Capture premature_stop for one cycle so Error state can see it and exit.
   // Clear when leaving Error state (entering Done).
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       premature_stop_q <= 1'b0;
     end else if (premature_stop) begin
@@ -912,7 +912,7 @@ module recovery_receiver
   //----------------------------------------------------------------------------
   // Command Byte
   //----------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       cmd_cmd <= command_e'('0);
     end else if (capture_cmd) begin
@@ -923,7 +923,7 @@ module recovery_receiver
   //----------------------------------------------------------------------------
   // Length Bytes
   //----------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       len_lsb <= '0;
     end else if (latch_pec_from_len) begin
@@ -933,7 +933,7 @@ module recovery_receiver
     end
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       len_msb <= '0;
     end else if (latch_pec_from_len) begin
@@ -946,7 +946,7 @@ module recovery_receiver
   //----------------------------------------------------------------------------
   // Command Type (READ/WRITE)
   //----------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       cmd_is_rd <= 1'b0;
     end else if (state_q == Idle) begin
@@ -991,7 +991,7 @@ module recovery_receiver
     endcase
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       dcnt <= '0;
     end else begin
@@ -1016,7 +1016,7 @@ module recovery_receiver
     endcase
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       bcnt <= '0;
     end else begin
@@ -1042,7 +1042,7 @@ module recovery_receiver
     endcase
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       payload_byte_cnt <= '0;
     end else begin
@@ -1053,7 +1053,7 @@ module recovery_receiver
   //----------------------------------------------------------------------------
   // PEC Byte Counter
   //----------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       pec_rx_byte_cnt <= '0;
     end else if (state_q != RxPec) begin
@@ -1072,7 +1072,7 @@ module recovery_receiver
   //----------------------------------------------------------------------------
   // PEC Receive Capture
   //----------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       pec_recv <= '0;
     end else if (latch_pec_from_len) begin
@@ -1085,7 +1085,7 @@ module recovery_receiver
   //----------------------------------------------------------------------------
   // PEC Calculated Value
   //----------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       pec_calc <= '0;
     end else if (state_q == RxLenL && rx_flow) begin
@@ -1209,7 +1209,7 @@ module recovery_receiver
     endcase
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       csr_sel <= CSR_INVALID;
       csr_end <= CSR_INVALID;
@@ -1264,7 +1264,7 @@ module recovery_receiver
     endcase
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       csr_length <= '0;
     end else if (load_csr_length) begin
@@ -1448,7 +1448,7 @@ module recovery_receiver
 
   // Capture csr_data one cycle after csr_sel settles to ensure
   // csr_data_next (driven by case(csr_sel)) sees the correct selector.
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       csr_data <= '0;
     end else if (load_csr_data) begin
@@ -1472,7 +1472,7 @@ module recovery_receiver
   //----------------------------------------------------------------------------
   // Previous RX Data (for multi-word writes)
   //----------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       prev_tti_rx_rdata <= '0;
     end else if (tti_rx_rack_i) begin
@@ -1550,7 +1550,7 @@ module recovery_receiver
     sw_indirect_fifo_ctrl_reset_value     = hwif_socmgmt_i.REC_INTF_REG_W1C_ACCESS.INDIRECT_FIFO_CTRL_RESET.value;
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       sw_device_reset_ctrl_swmod            <= 1'b0;
       sw_recovery_ctrl_activate_rec_img_swmod <= 1'b0;
@@ -1758,7 +1758,7 @@ module recovery_receiver
     hwif_socmgmt_o.REC_INTF_CFG.REC_PAYLOAD_DONE.next = 1'b0;
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       payload_available_q <= 1'b0;
     end else if (payload_high_en) begin

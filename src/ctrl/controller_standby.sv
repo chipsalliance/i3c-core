@@ -279,7 +279,7 @@ module controller_standby
 
   // Protocol error for GETSTATUS: I3C protocol errors only
   // Recovery Interface errors are reported separately in OCP Recovery DEVICE_STATUS
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (~rst_ni) begin
       err_o <= '0;
     end else begin

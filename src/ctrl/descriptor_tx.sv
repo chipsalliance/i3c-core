@@ -60,7 +60,7 @@ module descriptor_tx import i3c_pkg::*; #(
 
   assign tx_desc_avail_o = tti_tx_desc_queue_rvalid_i;
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_
+  always_ff @(posedge clk_i) begin : proc_
     if (!rst_ni) begin
       tx_descriptor    <= '0;
       descriptor_valid <= '0;
@@ -75,7 +75,7 @@ module descriptor_tx import i3c_pkg::*; #(
     end
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       flush <= 1'b0;
     end else begin
@@ -99,7 +99,7 @@ module descriptor_tx import i3c_pkg::*; #(
   assign tx_start = !tx_pending && descriptor_valid &&
                     (TtiTxDescDataWidth'(tti_tx_queue_depth_i + 1) >= data_len_words);
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_tx_pending
+  always_ff @(posedge clk_i) begin : proc_tx_pending
     if (!rst_ni) begin
       tx_pending <= 1'b0;
     end else begin
@@ -111,7 +111,7 @@ module descriptor_tx import i3c_pkg::*; #(
     end
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_byte_counter
+  always_ff @(posedge clk_i) begin : proc_byte_counter
     if (!rst_ni) begin
       byte_counter <= '0;
     end else begin

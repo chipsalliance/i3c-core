@@ -471,7 +471,7 @@ module recovery_handler
   //
   // The flush race is resolved in descriptor_rx (flush fires on transfer_ended cycle).
   //----------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       virtual_device_sel_q         <= 1'b0;
       virtual_target_active_q      <= 1'b0;
@@ -1160,7 +1160,7 @@ module recovery_handler
       .depth_o          ()
   );
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : indirect_fifo_access_permissions
+  always_ff @(posedge clk_i) begin : indirect_fifo_access_permissions
     if (~rst_ni) begin
       allow_indirect_write <= '0;
       allow_indirect_read <= '0;
@@ -1189,7 +1189,7 @@ module recovery_handler
   //----------------------------------------------------------------------------
   // Request to Ready Conversion for Bypass Mode
   //----------------------------------------------------------------------------
-  always_ff @(posedge clk_i or negedge rst_ni) begin : convert_req_to_ready
+  always_ff @(posedge clk_i) begin : convert_req_to_ready
     if (~rst_ni) begin
       exec_tti_rx_data_ready <= '0;
     end else if (exec_tti_rx_data_req) begin
