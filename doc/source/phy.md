@@ -54,6 +54,8 @@ Additionally, there is an RTL testbench run in Verilator and Icarus simulators t
 
 The entire core functions in a single clock domain - all I3C bus signals are sampled with this clock.
 
+The SCL and SDA two-flop synchronizers are clocked by `clk_i` and reset by `rst_ni`. `clk_i` must run while `rst_ni` is asserted; see the clocking and reset section of {doc}`overview`.
+
 ### I3C timing configuration
 
 The core implements 4 CSRs for controlling timings of the I3C bus:
@@ -70,7 +72,7 @@ reg_val = $floor(3 / system_clock_period) - 1
 T_SU_DAT_REG = reg_val > 0 ? reg_val : 0
 ```
 
-The core supports system clock frequencies above 333MHz, and SCL frequencies up to 12.5MHz. Below 333MHz Tsco I3C timing requirement of 12ns is not met. I3C specification defines Tsco as “Clock to Data Turnaround Time: The time duration between reception of an SCL edge and the start of driving an SDA change”. With 333MHz clock the maximum response time from the core is 12ns. This timing is not affected by the chip pads delays as per MIPI CSI I3C 1.1.1 specification.
+The core supports system clock frequencies above 333MHz, and SCL frequencies up to 12.5MHz. Below 333MHz Tsco I3C timing requirement of 12ns is not met. I3C specification defines Tsco as "Clock to Data Turnaround Time: The time duration between reception of an SCL edge and the start of driving an SDA change". With 333MHz clock the maximum response time from the core is 12ns. This timing is not affected by the chip pads delays as per MIPI CSI I3C 1.1.1 specification.
 
 The I3C core needs 3 system clock cycles between an event on a SCL line and driving the SDA. Since SCL and core clock are asynchronous, SCL can drop just after rising edge of the system clock. Such situation adds an additional clock cycle latency resulting in 4 cycles in total.
 

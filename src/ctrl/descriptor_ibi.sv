@@ -175,7 +175,7 @@ module descriptor_ibi import i3c_pkg::i3c_byte_t; #(
   end
 
   // Capture IBI descriptor
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       data_mdb   <= '0;
       data_len   <= '0;
@@ -190,7 +190,7 @@ module descriptor_ibi import i3c_pkg::i3c_byte_t; #(
   end
 
   // FSM and data counter flops
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       state_q    <= Idle;
       data_cnt_q <= '0;

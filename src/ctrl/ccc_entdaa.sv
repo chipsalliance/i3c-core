@@ -173,7 +173,7 @@ module ccc_entdaa
   // ===========================================================================
   // Counts down from 64 to 0 during device ID transmission.
   // The 64-bit device ID is transmitted MSB first (bit 63 down to bit 0).
-  always_ff @(posedge clk_i or negedge rst_ni) begin: id_bit_counter
+  always_ff @(posedge clk_i) begin: id_bit_counter
     if (!rst_ni) begin
       id_bit_count <= '0;
     end else begin
@@ -391,7 +391,7 @@ module ccc_entdaa
   // ===========================================================================
   // STATE REGISTER
   // ===========================================================================
-  always_ff @(posedge clk_i or negedge rst_ni) begin : state_transition
+  always_ff @(posedge clk_i) begin : state_transition
     if (!rst_ni) begin
       state_q <= Idle;
       nack_is_te4_q <= 1'b0;

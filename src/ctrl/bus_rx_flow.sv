@@ -42,7 +42,7 @@ module bus_rx_flow (
     data: rx_req_bit ? {{7{1'b0}}, sda_i} : {rx_data[6:0], sda_i}
   };
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : ff_bit_request
+  always_ff @(posedge clk_i) begin : ff_bit_request
     if (~rst_ni) begin
       rx_req_bit <= '0;
     end else begin
@@ -54,7 +54,7 @@ module bus_rx_flow (
   // aligning it with bus_tx_flow's combinational tx_rsp_o.done.
   assign rx_done = rx_bit_en & scl_posedge_i;
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : read_byte_from_bus
+  always_ff @(posedge clk_i) begin : read_byte_from_bus
     if (~rst_ni) begin
       rx_data <= '0;
     end else begin
@@ -66,7 +66,7 @@ module bus_rx_flow (
     end
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : update_bit_counter
+  always_ff @(posedge clk_i) begin : update_bit_counter
     if (~rst_ni) begin
       bit_counter <= 4'h7;
     end else begin
@@ -79,7 +79,7 @@ module bus_rx_flow (
     end
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : update_fsm_state
+  always_ff @(posedge clk_i) begin : update_fsm_state
     if (~rst_ni) begin
       state_q <= Idle;
     end else begin

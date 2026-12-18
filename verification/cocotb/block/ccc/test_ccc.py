@@ -744,7 +744,11 @@ async def test_ccc_complete_handoff(dut):
     await ccc_command(dut, CCC.BCAST.SETMWL)
     await ccc_payload(dut, 0x12)
     await ccc_payload(dut, 0x34)
-    observed = await ccc_tick(dut, rst_ni=0, ccc_valid_i=0, sr=1)
+    # Reset is synchronous: the cycle that samples it may still show the old
+    # handoff, but every consumer resets on that same edge.
+    await ccc_tick(dut, rst_ni=0, ccc_valid_i=0, sr=1)
+    assert int(dut.state_q.value) == 0
+    observed = await ccc_tick(dut, rst_ni=0, sr=1)
     assert observed["handoff_o"] == CccHandoff.NONE
     observed = await ccc_tick(dut, rst_ni=1)
     assert observed["handoff_o"] == CccHandoff.NONE

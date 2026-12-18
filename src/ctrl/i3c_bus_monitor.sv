@@ -53,7 +53,7 @@ module i3c_bus_monitor
   // Oversampled equivalent of spec logic:
   // - Reset when: not in HDR mode, SCL goes stable high, or disabled
   // - Shift in 1 on each SDA negedge while SCL is low
-  always_ff @(posedge clk_i or negedge rst_ni) begin:w
+  always_ff @(posedge clk_i) begin:w
     
     if (!rst_ni) begin
       hdr_exit_stp_cnt <= '0;
@@ -77,7 +77,7 @@ module i3c_bus_monitor
   // ---------------------------------------------------------------------------
   // When in HDR mode due to TE0/TE1 error, if both SCL and SDA stay high
   // for >= t_hdr_timeout_i cycles, regard the bus as non-HDR and exit.
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_hdr_timeout
+  always_ff @(posedge clk_i) begin : proc_hdr_timeout
     if (!rst_ni) begin
       hdr_timeout_cnt <= '0;
     end else if (!enable_i || !is_in_hdr_err_mode_i || !hdr_timeout_en_i ||

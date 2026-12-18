@@ -287,7 +287,7 @@ module i3c_target_fsm import i3c_pkg::*; (
   assign te0_err_o = te0_enable_i && bus_addr_valid && is_te0_rsvd_addr_err(bus_addr_d, bus_rnw_d);
 
   // Latch whether this transaction is to be NACK'd.
-  always_ff @(posedge clk_i or negedge rst_ni) begin : clk_nack_transaction
+  always_ff @(posedge clk_i) begin : clk_nack_transaction
     if (!rst_ni) begin
       nack_transaction_q <= 1'b0;
     end else begin
@@ -296,7 +296,7 @@ module i3c_target_fsm import i3c_pkg::*; (
   end
 
   // Register last input byte
-  always_ff @(posedge clk_i or negedge rst_ni) begin : proc_last_byte
+  always_ff @(posedge clk_i) begin : proc_last_byte
     if (~rst_ni) begin
       last_byte <= '0;
     end else begin
@@ -304,7 +304,7 @@ module i3c_target_fsm import i3c_pkg::*; (
     end
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : update_bus_addr_matcher
+  always_ff @(posedge clk_i) begin : update_bus_addr_matcher
     if (~rst_ni) begin
       bus_rnw_q  <= '0;
       bus_addr_q <= '0;
@@ -321,7 +321,7 @@ module i3c_target_fsm import i3c_pkg::*; (
 
   assign last_addr_o = {bus_addr_q, bus_rnw_q};
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (~rst_ni) begin
       last_addr_valid_o <= '0;
     end else if (bus_any_start_det || bus_stop_det_i || in_hdr_mode_i) begin
@@ -331,7 +331,7 @@ module i3c_target_fsm import i3c_pkg::*; (
     end
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : latch_parity_error
+  always_ff @(posedge clk_i) begin : latch_parity_error
     if (~rst_ni) begin
       parity_err <= 1'b0;
     end else begin
@@ -363,7 +363,7 @@ module i3c_target_fsm import i3c_pkg::*; (
       rx_overflow_err_d = 1'b0;
     end 
   end 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : latch_rx_overflow_error
+  always_ff @(posedge clk_i) begin : latch_rx_overflow_error
     if (~rst_ni) begin
       rx_overflow_err_q <= 1'b0;
     end else begin
@@ -377,7 +377,7 @@ module i3c_target_fsm import i3c_pkg::*; (
   assign rx_fifo_wvalid = rx_fifo_wvalid_raw & ~rx_overflow_err_d;
 
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin : latch_rx_fifo_wvalid
+  always_ff @(posedge clk_i) begin : latch_rx_fifo_wvalid
     if (~rst_ni) begin
       rx_fifo_wvalid_o <= 1'b0;
     end else begin
@@ -403,7 +403,7 @@ module i3c_target_fsm import i3c_pkg::*; (
                           (state_d inside {RxFByte, Idle});
 
   // Logic for latching CCC code
-  always_ff @(posedge clk_i or negedge rst_ni) begin : latch_ccc_data
+  always_ff @(posedge clk_i) begin : latch_ccc_data
     if (~rst_ni) begin
       ccc_data_o <= ccc_cmd_e'('0);
     end else if (ccc_data_valid) begin
@@ -874,7 +874,7 @@ module i3c_target_fsm import i3c_pkg::*; (
   end
 
   // Flops for state and control signals driven by always_comb processes
-  always_ff @(posedge clk_i or negedge rst_ni) begin : state_transition
+  always_ff @(posedge clk_i) begin : state_transition
     if (!rst_ni) begin
       state_q <= Idle;
       ibi_retry_cnt_q      <= 3'd0;
@@ -888,7 +888,7 @@ module i3c_target_fsm import i3c_pkg::*; (
     end
   end
 
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (!rst_ni) begin
       xfer_in_progress_o <= '0;
     end else unique case(state_q)

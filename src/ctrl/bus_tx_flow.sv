@@ -299,7 +299,7 @@ module bus_tx_flow import i3c_pkg::*; (
   };
 
   // Sequential process for all flops
-  always_ff @(posedge clk_i or negedge rst_ni) begin
+  always_ff @(posedge clk_i) begin
     if (~rst_ni) begin
       bit_counter_q <= '0;
       req_value_q   <= '1;

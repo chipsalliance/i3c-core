@@ -27,6 +27,7 @@ def postprocess_sv(fname):
     mod_lines = ""
 
     found_hard_reset = None
+    reset_name = None
     declared_includes = False
     extra_includes = ["i3c_sva.svh"]
 
@@ -43,10 +44,10 @@ def postprocess_sv(fname):
         has_packed_struct = re.search(r"\bstruct\b\s*packed", line)
         is_module = re.search(r"\bmodule\s*\w*\s*\($", line)
         is_endmodule = re.search(r"\bendmodule\b", line)
-        has_reset = re.search(r"\bnegedge\b", line)
+        has_reset = re.search(r"\bif\s*\(\s*~\s*(hwif_in\.\w+)\s*\)", line)
+        imm_assert = re.search(r"^(\s*)assert\((.*)\)\s*$", line)
         if has_reset is not None and found_hard_reset is None:
-            substring = re.search(r"negedge (\w+.\w+)", line)
-            reset_name = substring.group(1)
+            reset_name = has_reset.group(1)
             # Find the hard reset if it exists
             # hard_reset_b, error_reset_b and cptra_pwrgood are used interchangeably
             found_hard_reset = re.search(r"hard_reset|pwrgood|error_reset", reset_name)
@@ -72,6 +73,11 @@ def postprocess_sv(fname):
                 has_unpacked = re.search(r"\[\d+\]", line)
             mod_lines += line
             mod_cnt += 1
+        elif imm_assert is not None and reset_name is not None:
+            # Sync reset: the out-of-reset branch also runs while the reset is X,
+            # so only check once the reset is known deasserted.
+            line = f"{imm_assert.group(1)}assert(({reset_name} !== 1'b1) || ({imm_assert.group(2)}))\n"
+            mod_lines += line
         elif is_endmodule is not None:
             mod_lines += "\n"
             mod_lines += "`I3C_ASSERT_KNOWN(ERR_HWIF_IN, hwif_in, clk, !" + reset_name + ")\n"
